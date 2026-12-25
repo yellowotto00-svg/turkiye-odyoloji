@@ -1,0 +1,1295 @@
+/* ==========================================================================
+   TÜRKİYE ODYOLOJİ — İşitme Cihazı Donanımı, Kalıp Akustiği, Fitting & REM
+   Modül Stilleri (Oticon Genie / Phonak Target & Verifit2 SPL-o-gram)
+   ========================================================================== */
+
+.ha-studio {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+/* Üst Stüdyo Mod Seçici & Durum Şeridi */
+.ha-studio-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1.15rem;
+  box-shadow: var(--shadow-xs);
+}
+
+.ha-stage-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: var(--bg-subtle);
+  padding: 0.28rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+}
+
+.ha-stage-tab {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.83rem;
+  font-weight: 600;
+  padding: 0.48rem 0.88rem;
+  border-radius: var(--radius-xs);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.ha-stage-tab:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.ha-stage-tab.is-active {
+  background: var(--bg-surface);
+  color: var(--accent-primary);
+  border-color: var(--border-subtle);
+  box-shadow: var(--shadow-xs);
+}
+
+.ha-stage-tab__num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.1rem 0.38rem;
+  border-radius: 3px;
+  background: var(--accent-primary-soft);
+  color: var(--accent-primary);
+}
+
+.ha-studio-bar__hint {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Bölüm Kapsayıcıları */
+.ha-section-block {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.ha-section-block.is-hidden {
+  display: none;
+}
+
+.ha-block-banner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1.1rem 1.35rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--accent-primary);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xs);
+}
+
+.ha-block-banner__kicker {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--accent-primary);
+  margin-bottom: 0.2rem;
+  display: block;
+}
+
+.ha-block-banner__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.015em;
+}
+
+.ha-block-banner__sub {
+  margin: 0.25rem 0 0;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  max-width: 72ch;
+}
+
+/* ==========================================================================
+   BÖLÜM 1: Donanım Anatomisi, Fiziksel Tuşlar & Akustik Kuplaj Laboratuvarı
+   ========================================================================== */
+
+.ha-hw-grid {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.ha-style-switcher {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.ha-style-card-btn {
+  appearance: none;
+  text-align: left;
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.7rem 0.85rem;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ha-style-card-btn:hover {
+  background: var(--bg-subtle);
+  border-color: var(--border-strong);
+}
+
+.ha-style-card-btn.is-active {
+  background: var(--accent-primary-soft);
+  border-color: var(--accent-primary);
+  box-shadow: inset 0 0 0 1px var(--accent-primary);
+}
+
+.ha-style-card-btn__code {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+}
+
+.ha-style-card-btn__name {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-top: 0.12rem;
+}
+
+.ha-style-card-btn__tag {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+  margin-top: 0.1rem;
+}
+
+/* SVG Cihaz Anatomi Sahnesi */
+.ha-diagram-stage {
+  background: hsl(204, 24%, 96.5%);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.85rem;
+  position: relative;
+}
+
+.ha-diagram-stage__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.5rem;
+}
+
+.ha-diagram-stage__caption {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.ha-svg-wrap {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.ha-device-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+}
+
+.ha-hotspot {
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.ha-hotspot .ha-hotspot-ring {
+  fill: rgba(12, 92, 110, 0.13);
+  stroke: hsl(194, 80%, 24%);
+  stroke-width: 1.75;
+  transition: fill 0.15s ease, r 0.15s ease, stroke-width 0.15s ease;
+}
+
+.ha-hotspot .ha-hotspot-dot {
+  fill: hsl(194, 80%, 24%);
+  transition: fill 0.15s ease;
+}
+
+.ha-hotspot:hover .ha-hotspot-ring,
+.ha-hotspot.is-selected .ha-hotspot-ring {
+  fill: rgba(234, 88, 12, 0.22);
+  stroke: #c2410c;
+  stroke-width: 2.4;
+}
+
+.ha-hotspot:hover .ha-hotspot-dot,
+.ha-hotspot.is-selected .ha-hotspot-dot {
+  fill: #c2410c;
+}
+
+.ha-svg-rocker-btn {
+  cursor: pointer;
+  transition: transform 0.08s ease;
+}
+
+.ha-svg-rocker-btn:active {
+  transform: translateX(-1px);
+}
+
+/* Hızlı Hotspot Seçici Çipleri */
+.ha-hotspot-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+}
+
+.ha-hotspot-pill {
+  appearance: none;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.32rem 0.62rem;
+  border-radius: var(--radius-xs);
+  transition: all 0.14s ease;
+}
+
+.ha-hotspot-pill:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.ha-hotspot-pill.is-selected {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: #ffffff;
+}
+
+/* Fiziksel Rocker Tuş & Akustik Bip Simülatörü (Koyu Enstrüman Modülü) */
+.ha-tactile-console {
+  margin-top: 1rem;
+  background: var(--bg-console);
+  color: var(--console-text);
+  border: 1px solid var(--console-border);
+  border-radius: var(--radius-md);
+  padding: 1.05rem;
+}
+
+.ha-tactile-console__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.ha-tactile-console__title {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ha-led-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-xs);
+  background: var(--bg-console-panel);
+  border: 1px solid var(--console-border);
+}
+
+.ha-led-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+}
+
+.ha-led-dot.is-flight {
+  background: #f59e0b;
+}
+
+.ha-led-dot.is-off {
+  background: #ef4444;
+}
+
+.ha-lcd-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  background: var(--bg-console-screen);
+  border: 1px solid hsl(206, 24%, 22%);
+  border-radius: var(--radius-sm);
+  padding: 0.7rem 0.85rem;
+  margin-bottom: 0.8rem;
+}
+
+.ha-lcd-cell__lbl {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--console-muted);
+}
+
+.ha-lcd-cell__val {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: hsl(186, 76%, 64%);
+  margin-top: 0.15rem;
+}
+
+.ha-hold-bar-wrap {
+  margin-bottom: 0.8rem;
+}
+
+.ha-hold-bar-labels {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--console-muted);
+  margin-bottom: 0.28rem;
+}
+
+.ha-hold-track {
+  height: 8px;
+  background: var(--bg-console-screen);
+  border: 1px solid var(--console-border);
+  border-radius: 999px;
+  overflow: hidden;
+  position: relative;
+}
+
+.ha-hold-fill {
+  height: 100%;
+  width: 0%;
+  background: hsl(186, 76%, 46%);
+  transition: width 0.05s linear;
+}
+
+.ha-rocker-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.ha-hold-master-btn {
+  grid-column: 1 / -1;
+  appearance: none;
+  background: hsl(194, 72%, 26%);
+  color: #ffffff;
+  border: 1px solid hsl(186, 62%, 44%);
+  border-radius: var(--radius-xs);
+  padding: 0.6rem 0.85rem;
+  font-size: 0.81rem;
+  font-weight: 700;
+  text-align: center;
+  user-select: none;
+  transition: background-color 0.12s ease;
+}
+
+.ha-hold-master-btn:hover {
+  background: hsl(194, 76%, 31%);
+}
+
+.ha-hold-master-btn.is-pressing {
+  background: #c2410c;
+  border-color: #fb923c;
+}
+
+.ha-tactile-log {
+  margin-top: 0.7rem;
+  padding: 0.55rem 0.75rem;
+  background: var(--bg-console-panel);
+  border-radius: var(--radius-xs);
+  border-left: 3px solid hsl(186, 76%, 46%);
+  font-size: 0.78rem;
+  color: hsl(204, 20%, 88%);
+  line-height: 1.45;
+}
+
+/* Sağ Sütun: Parça Detayı, Pil Tablosu & Kalıp Akustiği Grafiği */
+.ha-hw-right {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.ha-spec-inspector {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.2rem;
+  box-shadow: var(--shadow-xs);
+}
+
+.ha-spec-inspector__badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-primary);
+  background: var(--accent-primary-soft);
+  padding: 0.18rem 0.52rem;
+  border-radius: var(--radius-xs);
+  margin-bottom: 0.45rem;
+}
+
+.ha-spec-inspector__title {
+  margin: 0 0 0.45rem;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.ha-spec-inspector__desc {
+  margin: 0 0 0.85rem;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.58;
+}
+
+.ha-spec-kv-list {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ha-spec-kv-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.45rem 0.65rem;
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  font-size: 0.81rem;
+}
+
+.ha-spec-kv-item strong {
+  color: var(--text-primary);
+}
+
+.ha-spec-kv-item span {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--accent-primary);
+  font-weight: 600;
+  text-align: right;
+}
+
+/* Çinko-Hava Pil Renk Standartları Tablosu */
+.ha-battery-swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  font-size: 0.79rem;
+}
+
+.ha-battery-dot {
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  flex-shrink: 0;
+}
+
+/* Kalıp & Akustik Modifikasyon Tepki Eğrisi (Vent, Damper, Libby Horn) */
+.ha-acoustics-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-bottom: 0.85rem;
+}
+
+.ha-acoustic-svg-box {
+  background: hsl(204, 24%, 97.5%);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem;
+}
+
+.ha-acoustic-notes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.ha-acoustic-note {
+  padding: 0.55rem 0.65rem;
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  font-size: 0.77rem;
+  line-height: 1.4;
+}
+
+.ha-acoustic-note strong {
+  display: block;
+  color: var(--text-primary);
+  margin-bottom: 0.15rem;
+  font-size: 0.78rem;
+}
+
+/* ==========================================================================
+   BÖLÜM 2: Sanal Hasta Seçimi, 6-Bant Fitting & Verifit2 REM Simülatörü
+   ========================================================================== */
+
+.ha-patient-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.ha-patient-card {
+  appearance: none;
+  text-align: left;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.65rem;
+  box-shadow: var(--shadow-xs);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.14s ease;
+}
+
+.ha-patient-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.ha-patient-card.is-active {
+  border-color: var(--accent-primary);
+  box-shadow: inset 0 0 0 1px var(--accent-primary), var(--shadow-sm);
+  background: hsl(194, 48%, 97.5%);
+}
+
+.ha-patient-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.ha-patient-card__tag {
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+  background: var(--accent-primary-soft);
+  padding: 0.15rem 0.48rem;
+  border-radius: var(--radius-xs);
+}
+
+.ha-patient-card__age {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.ha-patient-card__name {
+  margin: 0.25rem 0 0.15rem;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.ha-patient-card__dx {
+  margin: 0;
+  font-size: 0.81rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.ha-patient-card__quote {
+  margin: 0;
+  font-size: 0.79rem;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.75);
+  border-left: 2px solid var(--border-strong);
+  padding: 0.4rem 0.6rem;
+  border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+  line-height: 1.45;
+}
+
+.ha-patient-card__ thresholds,
+.ha-patient-card__thresholds {
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  color: var(--text-muted);
+  padding-top: 0.45rem;
+  border-top: 1px dashed var(--border-subtle);
+}
+
+/* Ana Fitting Konsolu & REM Çift Sütun Düzeni */
+.ha-fitting-workbench {
+  display: grid;
+  grid-template-columns: 1.18fr 0.82fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+/* Sol: Verifit2 Tarzı REM SPL-o-gram Cihaz Konsolu */
+.ha-rem-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.85rem;
+}
+
+.ha-rem-header__title {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+.ha-rem-header__sub {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--console-muted);
+  margin-top: 0.1rem;
+}
+
+.ha-rem-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.ha-rem-canvas-frame {
+  background: hsl(208, 34%, 8.5%);
+  border: 1px solid hsl(208, 22%, 24%);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem;
+  position: relative;
+}
+
+.ha-rem-canvas {
+  width: 100%;
+  height: 370px;
+  display: block;
+}
+
+.ha-rem-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  padding: 0.6rem 0.75rem 0.25rem;
+  font-size: 0.75rem;
+  color: var(--console-muted);
+}
+
+.ha-rem-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+}
+
+.ha-rem-swatch {
+  width: 14px;
+  height: 3px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.ha-rem-swatch--banana {
+  height: 10px;
+  background: rgba(45, 196, 168, 0.28);
+  border: 1px solid rgba(45, 196, 168, 0.65);
+}
+
+/* SII & REM Telemetri Kartları */
+.ha-telemetry-row {
+  display: grid;
+  grid-template-columns: 1.2fr 0.9fr 0.9fr;
+  gap: 0.65rem;
+  margin-top: 0.85rem;
+}
+
+.ha-telemetry-box {
+  background: var(--bg-console-panel);
+  border: 1px solid var(--console-border);
+  border-radius: var(--radius-sm);
+  padding: 0.7rem 0.85rem;
+}
+
+.ha-telemetry-box__lbl {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--console-muted);
+}
+
+.ha-telemetry-box__val {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-top: 0.2rem;
+}
+
+.ha-sii-bar {
+  height: 7px;
+  background: var(--bg-console-screen);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 0.42rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ha-sii-bar__fill {
+  height: 100%;
+  background: #10b981;
+  transition: width 0.18s ease;
+}
+
+/* Canlı Akustik Uyarı Bandı (Feedback, Oklüzyon, UCL, Pediatrik) */
+.ha-live-warnings {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-top: 0.8rem;
+}
+
+.ha-warn-item {
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--radius-xs);
+  font-size: 0.79rem;
+  font-weight: 600;
+  line-height: 1.42;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.ha-warn-item--danger {
+  background: rgba(220, 38, 38, 0.18);
+  border: 1px solid rgba(248, 113, 113, 0.55);
+  color: #fecaca;
+}
+
+.ha-warn-item--amber {
+  background: rgba(217, 119, 6, 0.18);
+  border: 1px solid rgba(251, 191, 36, 0.5);
+  color: #fde68a;
+}
+
+.ha-warn-item--ok {
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(52, 211, 153, 0.4);
+  color: #a7f3d0;
+}
+
+/* Canlı Web Audio Dinleme Simülasyonu Barı */
+.ha-audio-sim-bar {
+  margin-top: 0.9rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--console-border);
+}
+
+.ha-audio-sim-bar__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.ha-audio-sim-bar__title {
+  font-size: 0.81rem;
+  font-weight: 700;
+  color: var(--console-text);
+}
+
+.ha-audio-sim-bar__status {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: hsl(186, 76%, 64%);
+}
+
+.ha-audio-btns {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.ha-audio-btn {
+  appearance: none;
+  background: var(--bg-console-raised);
+  color: var(--console-text);
+  border: 1px solid hsl(210, 16%, 32%);
+  border-radius: var(--radius-xs);
+  padding: 0.55rem 0.5rem;
+  font-size: 0.77rem;
+  font-weight: 600;
+  text-align: center;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.ha-audio-btn:hover {
+  background: hsl(210, 18%, 28%);
+}
+
+.ha-audio-btn.is-playing {
+  background: hsl(160, 74%, 26%);
+  border-color: #34d399;
+  color: #ffffff;
+}
+
+.ha-audio-btn--stop {
+  background: hsl(210, 18%, 18%);
+  color: hsl(208, 15%, 76%);
+}
+
+/* Sağ Sütun: Fitting Seçim & 6-Bant Kazanç Kontrol Paneli */
+.ha-fitting-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ha-form-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.ha-dsp-toggles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.ha-check-card {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.48rem 0.65rem;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-page);
+  font-size: 0.79rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.ha-check-card:hover {
+  background: var(--bg-subtle);
+}
+
+.ha-check-card input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--accent-primary);
+  margin: 0;
+  cursor: pointer;
+}
+
+.ha-check-card--full {
+  grid-column: 1 / -1;
+}
+
+/* 6-Bant Frekans Kazanç Mikseri (Equalizer) */
+.ha-eq-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+
+.ha-eq-channels {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.45rem;
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 0.55rem;
+}
+
+.ha-eq-strip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  padding: 0.45rem 0.25rem;
+}
+
+.ha-eq-strip__hz {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.ha-eq-strip__gain {
+  font-family: var(--font-mono);
+  font-size: 0.79rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+  background: var(--accent-primary-soft);
+  padding: 0.1rem 0.32rem;
+  border-radius: 3px;
+  min-width: 44px;
+  text-align: center;
+}
+
+.ha-eq-trim-btn {
+  appearance: none;
+  width: 26px;
+  height: 22px;
+  border-radius: 3px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+}
+
+.ha-eq-trim-btn:hover {
+  background: var(--bg-muted);
+}
+
+.ha-eq-fader-wrap {
+  height: 118px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ha-eq-fader {
+  writing-mode: vertical-lr;
+  direction: rtl;
+  width: 22px;
+  height: 110px;
+  accent-color: var(--accent-primary);
+  cursor: pointer;
+  margin: 0;
+}
+
+.ha-eq-strip__target {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.2;
+}
+
+/* CR ve MPO Kaydırıcıları */
+.ha-dynamics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-top: 0.85rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.ha-slider-block__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+}
+
+.ha-slider-block__lbl {
+  font-size: 0.79rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.ha-slider-block__val {
+  font-family: var(--font-mono);
+  font-size: 0.79rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+}
+
+.ha-range-input {
+  width: 100%;
+  accent-color: var(--accent-primary);
+  cursor: pointer;
+}
+
+.ha-slider-block__sub {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+}
+
+.ha-fit-submit-btn {
+  width: 100%;
+  padding: 0.82rem 1.15rem;
+  font-size: 0.93rem;
+  font-weight: 700;
+}
+
+/* Klinik Fitting Değerlendirme Raporu & Hasta Yorumu */
+.ha-eval-report {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 1.35rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.ha-eval-report.is-empty {
+  border-style: dashed;
+  background: var(--bg-page);
+}
+
+.ha-eval-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 1rem;
+}
+
+.ha-score-ring {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  padding: 0.55rem 0.95rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-weight: 800;
+}
+
+.ha-score-ring--high {
+  background: var(--status-ok-soft);
+  color: var(--status-ok);
+  border: 1px solid hsl(156, 48%, 75%);
+}
+
+.ha-score-ring--mid {
+  background: var(--status-warn-soft);
+  color: var(--status-warn);
+  border: 1px solid hsl(38, 65%, 76%);
+}
+
+.ha-score-ring--low {
+  background: var(--status-danger-soft);
+  color: var(--status-danger);
+  border: 1px solid hsl(354, 65%, 80%);
+}
+
+.ha-score-ring__num {
+  font-size: 1.65rem;
+  line-height: 1;
+}
+
+.ha-score-ring__den {
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+.ha-patient-speech-bubble {
+  background: hsl(202, 28%, 96%);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--accent-primary);
+  border-radius: var(--radius-sm);
+  padding: 0.9rem 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.ha-patient-speech-bubble--warn {
+  background: var(--status-danger-soft);
+  border-left-color: var(--status-danger);
+}
+
+.ha-patient-speech-bubble__who {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  margin-bottom: 0.25rem;
+}
+
+.ha-patient-speech-bubble__text {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+.ha-rubric-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+}
+
+.ha-rubric-item {
+  padding: 0.65rem 0.75rem;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-page);
+}
+
+.ha-rubric-item__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.25rem;
+}
+
+.ha-rubric-item__name {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.ha-rubric-item__pts {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+}
+
+.ha-rubric-item__note {
+  margin: 0;
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+  line-height: 1.38;
+}
+
+.ha-clinical-notes-list {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.38rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+/* Duyarlı (Responsive) Düzen */
+@media (max-width: 1140px) {
+  .ha-hw-grid,
+  .ha-fitting-workbench {
+    grid-template-columns: 1fr;
+  }
+
+  .ha-rubric-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 820px) {
+  .ha-style-switcher,
+  .ha-patient-cards,
+  .ha-acoustics-controls,
+  .ha-acoustic-notes,
+  .ha-telemetry-row {
+    grid-template-columns: 1fr;
+  }
+
+  .ha-audio-btns,
+  .ha-form-grid-2,
+  .ha-dsp-toggles,
+  .ha-dynamics-grid,
+  .ha-rocker-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .ha-eq-channels {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ha-rubric-grid {
+    grid-template-columns: 1fr;
+  }
+}

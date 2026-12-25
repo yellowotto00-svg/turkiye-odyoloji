@@ -1,0 +1,1248 @@
+/* ==========================================================================
+   TÜRKİYE ODYOLOJİ — 2 Kanallı Klinik Odyometri Cihazı & Tuş Öğrenme Simülatörü
+   Donanım Konsolu (AC40 / Astera2 Esinli), Döner Atenüatörler ve Odyogram Arayüzü
+   ========================================================================== */
+
+.aud-sim-root {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+/* --------------------------------------------------------------------------
+   Üst Kontrol Şeridi: Hasta Seçimi, Tuş Öğrenme Rehberi, Ses Monitörü & Değerlendirme
+   -------------------------------------------------------------------------- */
+
+.aud-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.95rem 1.15rem;
+  box-shadow: var(--shadow-xs);
+}
+
+.aud-toolbar__patient {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 1 1 340px;
+  min-width: 260px;
+}
+
+.aud-toolbar__label {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-primary);
+  white-space: nowrap;
+}
+
+.aud-patient-select {
+  max-width: 470px;
+  font-weight: 600;
+}
+
+.aud-toolbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.aud-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.52rem 0.9rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.aud-mode-btn:hover {
+  background: var(--bg-subtle);
+}
+
+.aud-mode-btn--learn.is-on {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: #ffffff;
+}
+
+.aud-mode-btn--audio.is-on {
+  background: var(--status-ok-soft);
+  border-color: hsl(156, 48%, 72%);
+  color: var(--status-ok);
+}
+
+.aud-mode-btn--eval {
+  background: hsl(210, 30%, 16%);
+  border-color: hsl(210, 26%, 24%);
+  color: #ffffff;
+}
+
+.aud-mode-btn--eval:hover {
+  background: hsl(210, 32%, 22%);
+}
+
+.aud-mode-btn--eval.is-on {
+  background: var(--status-warn);
+  border-color: hsl(36, 90%, 34%);
+  color: #ffffff;
+}
+
+/* Hasta Klinik Anamnez Şeridi */
+.aud-patient-banner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1rem;
+  align-items: center;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--accent-primary);
+  border-radius: var(--radius-sm);
+  padding: 0.8rem 1.1rem;
+}
+
+.aud-patient-banner__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.55rem 0.9rem;
+}
+
+.aud-patient-banner__name {
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: var(--text-primary);
+}
+
+.aud-patient-banner__tag {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  font-weight: 600;
+  padding: 0.14rem 0.5rem;
+  border-radius: var(--radius-xs);
+  background: var(--accent-primary-soft);
+  color: var(--accent-primary);
+}
+
+.aud-patient-banner__story {
+  margin: 0.28rem 0 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.aud-patient-banner__shortcuts {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  padding: 0.45rem 0.65rem;
+  line-height: 1.55;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Tuş & Kontrol Paneli Öğrenme Rehberi (İnteraktif Klinik İnceleme Kutusu)
+   -------------------------------------------------------------------------- */
+
+.aud-learn-panel {
+  background: var(--bg-surface);
+  border: 1px solid hsl(194, 45%, 76%);
+  border-left: 4px solid var(--accent-primary);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.2rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.aud-learn-panel[hidden] {
+  display: none;
+}
+
+.aud-learn-panel__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.65rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.aud-learn-panel__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-primary);
+}
+
+.aud-learn-panel__nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.aud-learn-panel__counter {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding: 0 0.35rem;
+}
+
+.aud-learn-panel__body {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 1.1rem;
+  align-items: start;
+}
+
+.aud-learn-panel__title {
+  margin: 0 0 0.2rem;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.aud-learn-panel__en {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--accent-primary);
+  font-weight: 600;
+  margin-bottom: 0.45rem;
+  display: block;
+}
+
+.aud-learn-panel__desc {
+  margin: 0;
+  font-size: 0.87rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.aud-learn-panel__clinical {
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 0.9rem;
+  font-size: 0.84rem;
+  color: var(--text-primary);
+  line-height: 1.55;
+}
+
+.aud-learn-panel__clinical strong {
+  color: var(--accent-primary);
+}
+
+.aud-learn-panel__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.7rem;
+  padding-top: 0.6rem;
+  border-top: 1px dashed var(--border-subtle);
+}
+
+.aud-guide-chip {
+  appearance: none;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 0.22rem 0.55rem;
+  border-radius: var(--radius-xs);
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.aud-guide-chip:hover {
+  background: var(--bg-muted);
+  color: var(--text-primary);
+}
+
+.aud-guide-chip.is-selected {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: #ffffff;
+}
+
+/* Konsol içi bilgi (?) rozetleri ve öğrenme modu vurgusu */
+.aud-info-pin {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid hsl(206, 18%, 35%);
+  background: hsl(210, 22%, 22%);
+  color: hsl(194, 65%, 74%);
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  flex-shrink: 0;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.aud-info-pin:hover,
+.aud-sim-root.is-learn-mode .aud-info-pin {
+  background: hsl(194, 78%, 28%);
+  border-color: hsl(188, 72%, 52%);
+  color: #ffffff;
+}
+
+.aud-sim-root.is-learn-mode [data-guide-key].is-guide-focused {
+  outline: 2px solid hsl(188, 74%, 48%);
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Ana Çalışma Alanı: Sol 2-Kanallı Donanım Konsolu | Sağ ANSI/ISO Odyogram
+   -------------------------------------------------------------------------- */
+
+.aud-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.36fr) minmax(390px, 1fr);
+  gap: 1.15rem;
+  align-items: start;
+}
+
+/* --------------------------------------------------------------------------
+   2 Kanallı Klinik Odyometre Donanım Kasası (AC-402 Console)
+   -------------------------------------------------------------------------- */
+
+.aud-console {
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  user-select: none;
+}
+
+.aud-console__brandbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--console-border);
+}
+
+.aud-console__model {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.aud-console__model-code {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 0.16rem 0.5rem;
+  border-radius: var(--radius-xs);
+  background: hsl(194, 70%, 24%);
+  color: #ffffff;
+}
+
+.aud-console__model-name {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--console-text);
+  letter-spacing: 0.01em;
+}
+
+.aud-console__cal {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--console-muted);
+}
+
+/* Üst Dijital LCD Başlık Ekranı */
+.aud-lcd {
+  display: grid;
+  grid-template-columns: 1.05fr 1.1fr 1.05fr;
+  gap: 0.65rem;
+  padding: 0.8rem 0.9rem;
+  background: hsl(206, 34%, 8%);
+  border: 1px solid hsl(206, 22%, 23%);
+  border-radius: var(--radius-sm);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.48);
+}
+
+.aud-lcd__block {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.35rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: var(--radius-xs);
+  background: hsl(208, 28%, 11%);
+  border: 1px solid hsl(208, 20%, 18%);
+}
+
+.aud-lcd__block--center {
+  align-items: center;
+  text-align: center;
+  background: hsl(206, 30%, 12%);
+}
+
+.aud-lcd__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  width: 100%;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: hsl(202, 16%, 64%);
+}
+
+.aud-lcd__ear-pill {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.1rem 0.42rem;
+  border-radius: 3px;
+  letter-spacing: 0.04em;
+}
+
+.aud-lcd__ear-pill.is-right {
+  background: rgba(209, 46, 62, 0.22);
+  color: hsl(354, 88%, 74%);
+  border: 1px solid rgba(209, 46, 62, 0.5);
+}
+
+.aud-lcd__ear-pill.is-left {
+  background: rgba(36, 118, 218, 0.22);
+  color: hsl(212, 92%, 76%);
+  border: 1px solid rgba(36, 118, 218, 0.5);
+}
+
+.aud-lcd__main-val {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.48rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: hsl(194, 40%, 94%);
+  letter-spacing: -0.02em;
+}
+
+.aud-lcd__main-val small {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: hsl(202, 18%, 68%);
+  margin-left: 0.2rem;
+}
+
+.aud-lcd__freq-val {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.05;
+  color: hsl(186, 72%, 74%);
+}
+
+.aud-lcd__freq-val small {
+  font-size: 0.82rem;
+  color: hsl(200, 18%, 68%);
+}
+
+.aud-lcd__sub {
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  color: hsl(202, 18%, 72%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+/* Fiziksel Cihaz Durum Lambaları (LED) */
+.aud-led-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  width: 100%;
+  margin-top: 0.2rem;
+}
+
+.aud-led-unit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.24rem 0.52rem;
+  border-radius: 4px;
+  background: hsl(208, 26%, 9%);
+  border: 1px solid hsl(208, 18%, 20%);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: hsl(206, 12%, 56%);
+  transition: background-color 0.1s ease, border-color 0.1s ease, color 0.1s ease;
+}
+
+.aud-led-bulb {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: hsl(210, 12%, 22%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  flex-shrink: 0;
+  transition: background-color 0.08s ease;
+}
+
+/* Uyaran Aktif LED (Turkuaz-Teal) */
+.aud-led-unit--tone.is-lit {
+  border-color: hsl(188, 65%, 42%);
+  color: hsl(186, 78%, 82%);
+  background: hsl(192, 46%, 14%);
+}
+
+.aud-led-unit--tone.is-lit .aud-led-bulb {
+  background: hsl(186, 84%, 48%);
+  box-shadow: 0 0 6px rgba(24, 198, 214, 0.55);
+}
+
+/* Hasta Yanıt Lambası (Zümrüt Yeşili Klinik LED) */
+.aud-led-unit--response.is-lit {
+  border-color: hsl(152, 66%, 40%);
+  color: hsl(150, 82%, 86%);
+  background: hsl(154, 48%, 14%);
+}
+
+.aud-led-unit--response.is-lit .aud-led-bulb {
+  background: hsl(152, 78%, 45%);
+  box-shadow: 0 0 7px rgba(28, 204, 112, 0.65);
+}
+
+/* Maske Aktif LED (Kehribar / Amber) */
+.aud-led-unit--mask.is-lit {
+  border-color: hsl(38, 78%, 45%);
+  color: hsl(40, 92%, 82%);
+  background: hsl(36, 46%, 14%);
+}
+
+.aud-led-unit--mask.is-lit .aud-led-bulb {
+  background: hsl(38, 94%, 52%);
+  box-shadow: 0 0 6px rgba(245, 165, 24, 0.6);
+}
+
+.aud-lcd__status-msg {
+  grid-column: 1 / -1;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: hsl(196, 28%, 74%);
+  background: hsl(208, 28%, 11%);
+  border-top: 1px solid hsl(208, 18%, 18%);
+  padding: 0.32rem 0.6rem;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* --------------------------------------------------------------------------
+   3 Sütunlu Konsol Güvertesi: Kanal 1 | Frekans & Kayıt | Kanal 2 (Maske)
+   -------------------------------------------------------------------------- */
+
+.aud-deck {
+  display: grid;
+  grid-template-columns: 1fr 0.96fr 1fr;
+  gap: 0.8rem;
+  align-items: stretch;
+}
+
+.aud-channel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem;
+}
+
+.aud-channel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--console-border);
+}
+
+.aud-channel__title {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--console-text);
+}
+
+.aud-control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.34rem;
+}
+
+.aud-control-group__lbl {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--console-muted);
+  letter-spacing: 0.02em;
+}
+
+.aud-btn-row {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.aud-btn-row--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.aud-btn-row--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.aud-hw-btn {
+  padding: 0.44rem 0.4rem;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1rem;
+  min-height: 36px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.aud-hw-btn small {
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  font-weight: 500;
+  opacity: 0.82;
+}
+
+/* --------------------------------------------------------------------------
+   Fiziksel Döner Atenüatör Kadranı (SVG Rotary Attenuator Wheel)
+   -------------------------------------------------------------------------- */
+
+.aud-dial-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.48rem;
+  background: hsl(210, 24%, 14%);
+  border: 1px solid hsl(210, 16%, 24%);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.55rem;
+}
+
+.aud-dial-box__top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  color: var(--console-muted);
+}
+
+.aud-dial-wheel-wrap {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  display: grid;
+  place-items: center;
+  cursor: ns-resize;
+  touch-action: none;
+}
+
+.aud-dial-svg {
+  width: 112px;
+  height: 112px;
+  overflow: visible;
+}
+
+.aud-dial-rotor {
+  transform-origin: 56px 56px;
+  transition: transform 0.09s cubic-bezier(0.22, 0.8, 0.32, 1);
+}
+
+.aud-dial-readout {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.aud-dial-readout__num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1;
+}
+
+.aud-dial-readout__unit {
+  font-family: var(--font-mono);
+  font-size: 0.61rem;
+  color: hsl(200, 18%, 68%);
+  margin-top: 0.15rem;
+}
+
+.aud-dial-steps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.38rem;
+  width: 100%;
+}
+
+.aud-step-btn {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.36rem 0.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   Dokunsal "UYARAN VER (PRESENT)" Barı ve "MASKE AÇIK (CONT / REV)" Tuşu
+   -------------------------------------------------------------------------- */
+
+.aud-present-bar {
+  appearance: none;
+  width: 100%;
+  min-height: 54px;
+  border-radius: var(--radius-sm);
+  border: 1px solid hsl(190, 58%, 38%);
+  background: hsl(194, 68%, 23%);
+  color: #ffffff;
+  padding: 0.6rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.14rem;
+  font-weight: 700;
+  font-size: 0.84rem;
+  letter-spacing: 0.03em;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 4px 0 hsl(196, 72%, 13%), 0 6px 12px rgba(0, 0, 0, 0.35);
+  transition: transform 0.06s ease, box-shadow 0.06s ease, background-color 0.1s ease;
+  touch-action: manipulation;
+}
+
+.aud-present-bar small {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 500;
+  color: hsl(190, 55%, 84%);
+}
+
+.aud-present-bar:hover {
+  background: hsl(194, 70%, 26%);
+}
+
+.aud-present-bar.is-pressing,
+.aud-present-bar:active {
+  transform: translateY(3px);
+  background: hsl(188, 78%, 30%);
+  border-color: hsl(186, 82%, 58%);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.35), 0 1px 0 hsl(196, 72%, 13%);
+}
+
+.aud-mask-toggle {
+  appearance: none;
+  width: 100%;
+  min-height: 48px;
+  border-radius: var(--radius-sm);
+  border: 1px solid hsl(210, 16%, 32%);
+  background: hsl(210, 20%, 22%);
+  color: var(--console-text);
+  padding: 0.5rem 0.65rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 0.78rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 3px 0 hsl(210, 26%, 11%);
+  transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.08s ease;
+}
+
+.aud-mask-toggle:hover {
+  background: hsl(210, 19%, 26%);
+}
+
+.aud-mask-toggle.is-active {
+  background: hsl(36, 76%, 26%);
+  border-color: hsl(38, 88%, 52%);
+  color: #ffffff;
+}
+
+.aud-mask-toggle__label {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 0.08rem;
+}
+
+.aud-mask-toggle__label small {
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+/* --------------------------------------------------------------------------
+   Merkez Kontrol Sütunu: Frekans Seçici, Eşik Kaydet, NR, Talk Forward
+   -------------------------------------------------------------------------- */
+
+.aud-freq-stepper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.38rem;
+}
+
+.aud-freq-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.28rem;
+}
+
+.aud-freq-chip {
+  appearance: none;
+  background: hsl(210, 20%, 19%);
+  color: hsl(204, 18%, 84%);
+  border: 1px solid hsl(210, 15%, 28%);
+  border-radius: 3px;
+  padding: 0.28rem 0.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 600;
+  text-align: center;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.aud-freq-chip:hover:not(:disabled) {
+  background: hsl(210, 18%, 26%);
+}
+
+.aud-freq-chip.is-active {
+  background: hsl(192, 74%, 29%);
+  border-color: hsl(186, 75%, 54%);
+  color: #ffffff;
+}
+
+.aud-freq-chip.is-recorded {
+  border-bottom: 2px solid hsl(152, 68%, 46%);
+}
+
+.aud-freq-chip:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.aud-store-btn {
+  appearance: none;
+  width: 100%;
+  border-radius: var(--radius-sm);
+  border: 1px solid hsl(154, 54%, 38%);
+  background: hsl(156, 62%, 24%);
+  color: #ffffff;
+  padding: 0.58rem 0.65rem;
+  font-weight: 700;
+  font-size: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.14rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 3px 0 hsl(158, 66%, 14%);
+  transition: background-color 0.12s ease, transform 0.06s ease;
+}
+
+.aud-store-btn:hover {
+  background: hsl(156, 64%, 28%);
+}
+
+.aud-store-btn:active {
+  transform: translateY(2px);
+}
+
+.aud-store-btn small {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: hsl(152, 68%, 86%);
+}
+
+.aud-center-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem;
+}
+
+.aud-talk-btn {
+  width: 100%;
+  font-size: 0.74rem;
+}
+
+.aud-talk-btn.is-talking {
+  background: hsl(194, 72%, 30%);
+  border-color: hsl(186, 74%, 56%);
+  color: #ffffff;
+}
+
+/* Konsol Altı Canlı Hood Plato & Maskeleme Çalışma Çizelgesi */
+.aud-plateau-bar {
+  background: hsl(210, 24%, 15%);
+  border: 1px solid var(--console-border);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.aud-plateau-bar__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.aud-plateau-bar__title {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: hsl(190, 48%, 78%);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.aud-plateau-steps {
+  display: flex;
+  align-items: center;
+  gap: 0.38rem;
+  flex-wrap: wrap;
+  min-height: 28px;
+}
+
+.aud-plateau-pill {
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  padding: 0.18rem 0.48rem;
+  border-radius: 3px;
+  background: hsl(208, 24%, 11%);
+  border: 1px solid hsl(208, 18%, 25%);
+  color: hsl(202, 24%, 88%);
+}
+
+.aud-plateau-pill strong {
+  color: hsl(152, 74%, 68%);
+}
+
+.aud-plateau-pill.is-nr strong {
+  color: hsl(38, 86%, 68%);
+}
+
+.aud-plateau-empty {
+  font-size: 0.75rem;
+  color: var(--console-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Sağ Sütun: ANSI S3.6 / ISO 8253 Klinik Odyogram & Sembol Anahtarı
+   -------------------------------------------------------------------------- */
+
+.aud-chart-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.1rem;
+}
+
+.aud-chart-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.aud-chart-card__title {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.aud-canvas-wrap {
+  position: relative;
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 0.35rem;
+}
+
+.aud-audiogram-canvas {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 480 / 430;
+  cursor: crosshair;
+}
+
+/* ANSI / ISO Sembol Açıklama Tablosu */
+.aud-legend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem 0.65rem;
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.75rem;
+  font-size: 0.75rem;
+}
+
+.aud-legend__item {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  color: var(--text-secondary);
+}
+
+.aud-legend__sym {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.84rem;
+  width: 20px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.aud-legend__sym--right {
+  color: var(--ear-right);
+}
+
+.aud-legend__sym--left {
+  color: var(--ear-left);
+}
+
+/* Saf Ses Ortalaması (SSO / PTA) Özet Kutuları */
+.aud-pta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+
+.aud-pta-box {
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.aud-pta-box--right {
+  background: var(--ear-right-soft);
+  border-color: hsl(354, 58%, 84%);
+}
+
+.aud-pta-box--left {
+  background: var(--ear-left-soft);
+  border-color: hsl(214, 62%, 84%);
+}
+
+.aud-pta-box__ear {
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.aud-pta-box--right .aud-pta-box__ear {
+  color: var(--ear-right);
+}
+
+.aud-pta-box--left .aud-pta-box__ear {
+  color: var(--ear-left);
+}
+
+.aud-pta-box__val {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.aud-pta-box__deg {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+/* Kaydedilen Eşikler Matrisi */
+.aud-matrix-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  text-align: center;
+}
+
+.aud-matrix-table th,
+.aud-matrix-table td {
+  border: 1px solid var(--border-subtle);
+  padding: 0.3rem 0.22rem;
+}
+
+.aud-matrix-table th {
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-weight: 700;
+}
+
+.aud-matrix-table td.is-right {
+  color: var(--ear-right);
+  font-weight: 700;
+}
+
+.aud-matrix-table td.is-left {
+  color: var(--ear-left);
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   Gerçek Eşikleri Karşılaştır & Klinik Değerlendirme Raporu
+   -------------------------------------------------------------------------- */
+
+.aud-eval-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-top: 4px solid var(--accent-primary);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.aud-eval-panel[hidden] {
+  display: none;
+}
+
+.aud-eval-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.aud-eval-score-card {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 1rem;
+}
+
+.aud-eval-score-num {
+  font-family: var(--font-mono);
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+  line-height: 1;
+}
+
+.aud-eval-findings {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+/* --------------------------------------------------------------------------
+   Duyarlı (Responsive) Kırılımlar
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1180px) {
+  .aud-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .aud-learn-panel__body {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 820px) {
+  .aud-lcd {
+    grid-template-columns: 1fr;
+  }
+
+  .aud-deck {
+    grid-template-columns: 1fr;
+  }
+
+  .aud-patient-banner {
+    grid-template-columns: 1fr;
+  }
+
+  .aud-patient-banner__shortcuts {
+    white-space: normal;
+  }
+
+  .aud-eval-findings {
+    grid-template-columns: 1fr;
+  }
+}

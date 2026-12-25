@@ -1,0 +1,1184 @@
+/* ==========================================================================
+   TÜRKİYE ODYOLOJİ — Odyoloji & KBB Akademisi, Klinik Maskeleme & Vaka Konseyi
+   Akademik Ansiklopedi, Canlı Plato Hesaplayıcı ve Klinik Karar Arayüzü
+   ========================================================================== */
+
+.academy-root {
+  display: block;
+}
+
+/* Üst Başlık & İlerleme Rozetleri */
+.academy-header-stats {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.academy-stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.75rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.academy-stat-pill strong {
+  font-family: var(--font-mono);
+  color: var(--accent-primary);
+  font-weight: 700;
+}
+
+/* Alt Görünüm Sekme Çubuğu (3 Ana Akademi Modu) */
+.academy-subnav {
+  display: flex;
+  align-items: stretch;
+  gap: 0.5rem;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.38rem;
+  margin-bottom: 1.75rem;
+  flex-wrap: wrap;
+}
+
+.academy-subnav__btn {
+  appearance: none;
+  flex: 1 1 240px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.72rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  text-align: left;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.academy-subnav__btn:hover {
+  background: rgba(255, 255, 255, 0.65);
+  color: var(--text-primary);
+}
+
+.academy-subnav__btn.is-active {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border-color: var(--border-subtle);
+  box-shadow: var(--shadow-xs);
+}
+
+.academy-subnav__label-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.academy-subnav__kicker {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.academy-subnav__btn.is-active .academy-subnav__kicker {
+  color: var(--accent-primary);
+}
+
+.academy-subnav__title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.academy-subnav__count {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.18rem 0.48rem;
+  border-radius: var(--radius-xs);
+  background: var(--bg-muted);
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.academy-subnav__btn.is-active .academy-subnav__count {
+  background: var(--accent-primary-soft);
+  color: var(--accent-primary);
+}
+
+.academy-pane {
+  display: none;
+}
+
+.academy-pane.is-active {
+  display: block;
+  animation: viewFadeIn 0.18s ease-out;
+}
+
+/* ==========================================================================
+   SEKME 1: DERSLER & ODYOLOJİ / KBB ANSİKLOPEDİSİ (CURRICULUM)
+   ========================================================================== */
+
+.curriculum-layout {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.curriculum-sidebar {
+  position: sticky;
+  top: 5.25rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  box-shadow: var(--shadow-xs);
+}
+
+.curriculum-search-wrap {
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.curriculum-toc {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.curriculum-toc__btn {
+  appearance: none;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: 0.62rem 0.72rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.6rem;
+  color: var(--text-secondary);
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.curriculum-toc__btn:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+.curriculum-toc__btn.is-active {
+  background: var(--accent-primary-soft);
+  border-color: hsl(194, 42%, 82%);
+  color: var(--text-primary);
+}
+
+.curriculum-toc__num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+  margin-top: 0.12rem;
+  flex-shrink: 0;
+}
+
+.curriculum-toc__text {
+  flex: 1;
+  font-size: 0.83rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.curriculum-toc__done {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--status-ok);
+  background: var(--status-ok-soft);
+  padding: 0.08rem 0.38rem;
+  border-radius: var(--radius-xs);
+  flex-shrink: 0;
+}
+
+.curriculum-empty-search {
+  padding: 1rem 0.5rem;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* Ansiklopedi Okuma Alanı */
+.curriculum-article {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 2.25rem 2.5rem;
+  box-shadow: var(--shadow-xs);
+}
+
+.chapter-head {
+  padding-bottom: 1.4rem;
+  margin-bottom: 1.75rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.chapter-head__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.55rem;
+}
+
+.chapter-head__code {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-primary);
+}
+
+.chapter-head__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.chapter-head__title {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 2.3vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.22;
+  color: var(--text-primary);
+}
+
+.chapter-head__lead {
+  margin: 0;
+  font-size: 0.98rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  max-width: 78ch;
+}
+
+/* Alt Bölümler (Düz, Temiz Akademik Kitap Düzeni) */
+.chapter-section {
+  padding-bottom: 1.75rem;
+  margin-bottom: 1.75rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.chapter-section:last-of-type {
+  border-bottom: none;
+  margin-bottom: 1.25rem;
+}
+
+.chapter-section__heading {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-serif);
+  font-size: 1.24rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+}
+
+.chapter-section__index {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--accent-primary);
+  font-weight: 700;
+}
+
+.chapter-prose p {
+  margin: 0 0 0.9rem;
+  font-size: 0.94rem;
+  color: var(--text-primary);
+  line-height: 1.7;
+  max-width: 82ch;
+}
+
+.chapter-list {
+  margin: 0.65rem 0 1rem;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.48rem;
+  max-width: 82ch;
+}
+
+.chapter-list li {
+  font-size: 0.92rem;
+  color: var(--text-primary);
+  line-height: 1.62;
+}
+
+.chapter-list li strong {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+/* Klinik Formül Kuşağı */
+.formula-strip {
+  margin: 1.1rem 0;
+  padding: 0.95rem 1.15rem;
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--accent-primary);
+  border-radius: var(--radius-sm);
+}
+
+.formula-strip__label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-primary);
+  margin-bottom: 0.3rem;
+}
+
+.formula-strip__eq {
+  font-family: var(--font-mono);
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+.formula-strip__note {
+  margin: 0.35rem 0 0;
+  font-size: 0.83rem;
+  color: var(--text-secondary);
+}
+
+/* Klinik İpucu & Klinik Tuzak Notları */
+.clinical-pearl {
+  margin: 1.15rem 0;
+  padding: 0.95rem 1.15rem;
+  border-radius: var(--radius-sm);
+  background: var(--accent-primary-soft);
+  border-left: 4px solid var(--accent-primary);
+}
+
+.clinical-pearl--warn {
+  background: var(--status-warn-soft);
+  border-left-color: var(--status-warn);
+}
+
+.clinical-pearl__title {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-primary);
+  margin-bottom: 0.25rem;
+}
+
+.clinical-pearl--warn .clinical-pearl__title {
+  color: var(--status-warn);
+}
+
+.clinical-pearl__body {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+/* Anatomik / Fizyolojik / Timpanogram SVG Figürleri */
+.diagram-figure {
+  margin: 1.35rem 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-page);
+  overflow: hidden;
+}
+
+.diagram-figure__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.65rem 1rem;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.diagram-figure__title {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+}
+
+.tymp-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.tymp-filter-btn {
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.22rem 0.52rem;
+  border-radius: var(--radius-xs);
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.tymp-filter-btn:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+.tymp-filter-btn.is-active {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: #ffffff;
+}
+
+.diagram-figure__canvas {
+  padding: 1rem 1.25rem;
+  background: #ffffff;
+}
+
+.diagram-figure__canvas svg {
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.diagram-figure__caption {
+  padding: 0.7rem 1rem;
+  font-size: 0.81rem;
+  color: var(--text-secondary);
+  background: var(--bg-page);
+  border-top: 1px solid var(--border-subtle);
+  line-height: 1.5;
+}
+
+/* Bölüm Sonu Öz-Değerlendirme Soruları */
+.chapter-quiz {
+  margin-top: 2rem;
+  padding-top: 1.75rem;
+  border-top: 2px solid var(--border-subtle);
+}
+
+.chapter-quiz__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.15rem;
+}
+
+.chapter-quiz__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.quiz-question-block {
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.quiz-question-block:last-child {
+  border-bottom: none;
+}
+
+.quiz-question__stem {
+  margin: 0 0 0.75rem;
+  font-size: 0.93rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.55;
+}
+
+.quiz-options {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.quiz-option-btn {
+  appearance: none;
+  width: 100%;
+  text-align: left;
+  padding: 0.6rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-size: 0.87rem;
+  line-height: 1.45;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.quiz-option-btn:hover:not(:disabled) {
+  background: var(--bg-subtle);
+  border-color: var(--border-strong);
+}
+
+.quiz-option-btn__letter {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+  flex-shrink: 0;
+  margin-top: 0.08rem;
+}
+
+.quiz-option-btn.is-correct {
+  background: var(--status-ok-soft);
+  border-color: var(--status-ok);
+  color: var(--text-primary);
+}
+
+.quiz-option-btn.is-correct .quiz-option-btn__letter {
+  color: var(--status-ok);
+}
+
+.quiz-option-btn.is-wrong {
+  background: var(--status-danger-soft);
+  border-color: var(--status-danger);
+}
+
+.quiz-option-btn.is-wrong .quiz-option-btn__letter {
+  color: var(--status-danger);
+}
+
+.quiz-rationale {
+  margin-top: 0.65rem;
+  padding: 0.75rem 0.95rem;
+  border-radius: var(--radius-xs);
+  font-size: 0.84rem;
+  line-height: 1.55;
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+}
+
+.quiz-rationale strong {
+  color: var(--text-primary);
+}
+
+.chapter-nav-footer {
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   SEKME 2: CANLI KLİNİK MASKELEME & HOOD PLATO HESAPLAYICI
+   ========================================================================== */
+
+.masking-presets-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+  padding: 0.95rem 1.2rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  margin-bottom: 1.35rem;
+  box-shadow: var(--shadow-xs);
+}
+
+.masking-presets-bar__label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+}
+
+.masking-presets-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.masking-workstation {
+  display: grid;
+  grid-template-columns: 390px minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.masking-control-group {
+  margin-bottom: 1.1rem;
+}
+
+.masking-segmented {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem;
+}
+
+.masking-seg-btn {
+  appearance: none;
+  padding: 0.55rem 0.65rem;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-page);
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-align: center;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.masking-seg-btn:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+.masking-seg-btn.is-active {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: #ffffff;
+}
+
+.masking-seg-btn.is-ear-right.is-active {
+  background: var(--ear-right);
+  border-color: var(--ear-right);
+  color: #ffffff;
+}
+
+.masking-seg-btn.is-ear-left.is-active {
+  background: var(--ear-left);
+  border-color: var(--ear-left);
+  color: #ffffff;
+}
+
+.freq-pill-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.35rem;
+}
+
+.freq-pill-btn {
+  appearance: none;
+  padding: 0.46rem 0.25rem;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-page);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.freq-pill-btn.is-active {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: #ffffff;
+}
+
+.ear-threshold-section {
+  padding: 0.95rem 0 0.35rem;
+  border-top: 1px solid var(--border-subtle);
+  margin-top: 0.95rem;
+}
+
+.ear-threshold-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.7rem;
+}
+
+.ear-tag {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.18rem 0.52rem;
+  border-radius: var(--radius-xs);
+}
+
+.ear-tag--right {
+  background: var(--ear-right-soft);
+  color: var(--ear-right);
+}
+
+.ear-tag--left {
+  background: var(--ear-left-soft);
+  color: var(--ear-left);
+}
+
+.threshold-slider-row {
+  margin-bottom: 0.85rem;
+}
+
+.threshold-slider-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+}
+
+.threshold-slider-controls {
+  display: grid;
+  grid-template-columns: 1fr 78px;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.threshold-range {
+  width: 100%;
+  accent-color: var(--accent-primary);
+}
+
+.threshold-num-input {
+  width: 100%;
+  padding: 0.32rem 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-align: right;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xs);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+/* Sağ Analiz & Plato Sonuçları */
+.masking-results-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.dilemma-banner {
+  padding: 1.05rem 1.25rem;
+  border-radius: var(--radius-md);
+  background: var(--status-danger-soft);
+  border: 1px solid hsl(354, 62%, 78%);
+  border-left: 5px solid var(--status-danger);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.dilemma-banner__title {
+  margin: 0 0 0.3rem;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--status-danger);
+}
+
+.dilemma-banner__desc {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-primary);
+  line-height: 1.55;
+  max-width: 72ch;
+}
+
+.masking-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.masking-step-box {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1.25rem;
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.7rem;
+}
+
+.masking-step-box__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.masking-step-box__num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.masking-step-box__title {
+  margin: 0.2rem 0 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.masking-step-box__formula {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  padding: 0.52rem 0.7rem;
+  border-radius: var(--radius-xs);
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+.masking-step-box__explain {
+  margin: 0;
+  font-size: 0.83rem;
+  color: var(--text-secondary);
+  line-height: 1.52;
+}
+
+/* Görsel dB Çubuğu & Hood Plato Penceresi */
+.plateau-visual-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.85rem;
+}
+
+.plateau-svg-wrap {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--bg-page);
+  padding: 0.85rem 1rem;
+}
+
+.plateau-steps-strip {
+  margin-top: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.plateau-step-chip {
+  font-family: var(--font-mono);
+  font-size: 0.77rem;
+  font-weight: 700;
+  padding: 0.32rem 0.62rem;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-page);
+  color: var(--text-primary);
+}
+
+.plateau-step-chip--valid {
+  background: var(--status-ok-soft);
+  border-color: hsl(156, 48%, 74%);
+  color: var(--status-ok);
+}
+
+.plateau-step-chip--over {
+  background: var(--status-danger-soft);
+  border-color: hsl(354, 58%, 78%);
+  color: var(--status-danger);
+}
+
+/* ==========================================================================
+   SEKME 3: İNTERAKTİF KLİNİK VAKA KONSEYİ (8 VAKA)
+   ========================================================================== */
+
+.cases-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.cases-selector-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.case-tab-btn {
+  appearance: none;
+  text-align: left;
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.case-tab-btn:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-page);
+}
+
+.case-tab-btn.is-active {
+  border-color: var(--accent-primary);
+  background: var(--accent-primary-soft);
+  color: var(--text-primary);
+}
+
+.case-tab-btn__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.case-tab-btn__code {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--accent-primary);
+}
+
+.case-tab-btn__status {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--status-ok);
+}
+
+.case-tab-btn__title {
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.case-workspace {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.case-dossier-header {
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.case-patient-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.55rem;
+}
+
+.case-dossier-title {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.case-narrative-list {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 1.2rem;
+}
+
+.case-narrative-item {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+}
+
+.case-narrative-item__lbl {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent-primary);
+  margin-right: 0.4rem;
+}
+
+.case-audiogram-box {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: #ffffff;
+  padding: 0.85rem;
+  margin-bottom: 1.15rem;
+}
+
+.case-audiogram-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.85rem;
+  padding-top: 0.55rem;
+  margin-top: 0.55rem;
+  border-top: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  color: var(--text-secondary);
+}
+
+.legend-right {
+  color: var(--ear-right);
+  font-weight: 700;
+}
+
+.legend-left {
+  color: var(--ear-left);
+  font-weight: 700;
+}
+
+/* 2 Adımlı Klinik Karar Konseyi */
+.case-decision-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.decision-step-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.35rem;
+  box-shadow: var(--shadow-xs);
+}
+
+.decision-step-panel.is-locked {
+  opacity: 0.68;
+  background: var(--bg-page);
+}
+
+.decision-step-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.decision-step-badge {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-primary);
+}
+
+.decision-question {
+  margin: 0 0 0.9rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+.case-diagnosis-reveal {
+  margin-top: 1rem;
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius-sm);
+  background: var(--accent-primary-soft);
+  border-left: 4px solid var(--accent-primary);
+}
+
+.case-diagnosis-reveal__title {
+  margin: 0 0 0.35rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+}
+
+.case-diagnosis-reveal__body {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-primary);
+  line-height: 1.58;
+}
+
+/* ==========================================================================
+   DUYARLI (RESPONSIVE) DÜZENLER
+   ========================================================================== */
+
+@media (max-width: 1080px) {
+  .curriculum-layout,
+  .masking-workstation,
+  .case-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .curriculum-sidebar {
+    position: static;
+  }
+
+  .cases-selector-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .curriculum-article {
+    padding: 1.35rem 1.15rem;
+  }
+
+  .masking-steps-grid,
+  .cases-selector-strip {
+    grid-template-columns: 1fr;
+  }
+}

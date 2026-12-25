@@ -1,0 +1,1121 @@
+/* ==========================================================================
+   KLİNİK BERA / ABR İŞ İSTASYONU SİMÜLATÖRÜ (EP25 / CHARTR EP MİMARİSİ)
+   Renk Disiplini: Koyu Arduvaz Şasi, Medikal Petrol, Sağ Kırmızı, Sol Kobalt-Mavi
+   ========================================================================== */
+
+.abr-workstation {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+/* --------------------------------------------------------------------------
+   1. Üst Vaka Seçici & İş Akışı Adım Şeridi
+   -------------------------------------------------------------------------- */
+
+.abr-top-deck {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.4rem;
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+}
+
+.abr-top-deck__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.abr-patient-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.abr-patient-card-btn {
+  appearance: none;
+  text-align: left;
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.7rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.abr-patient-card-btn:hover {
+  background: var(--bg-subtle);
+  border-color: var(--border-strong);
+}
+
+.abr-patient-card-btn.is-active {
+  background: var(--accent-primary-soft);
+  border-color: var(--accent-primary);
+  box-shadow: inset 0 0 0 1px var(--accent-primary);
+}
+
+.abr-patient-card-btn__code {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-primary);
+}
+
+.abr-patient-card-btn__name {
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.28;
+}
+
+.abr-patient-card-btn__tag {
+  font-size: 0.73rem;
+  color: var(--text-muted);
+  line-height: 1.3;
+}
+
+/* Aktif Hasta Klinik Dosya Kartı */
+.abr-patient-dossier {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 1rem;
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--accent-primary);
+  border-radius: var(--radius-sm);
+  padding: 0.95rem 1.1rem;
+}
+
+.abr-dossier-title {
+  margin: 0 0 0.35rem;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.abr-dossier-story {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.52;
+}
+
+.abr-dossier-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.6rem;
+}
+
+.abr-norm-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  padding: 0.7rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.3rem;
+}
+
+.abr-norm-card__label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent-primary);
+}
+
+.abr-norm-card__values {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-primary);
+  line-height: 1.48;
+}
+
+/* 4 Adımlı Klinik Protokol Durum Çubuğu */
+.abr-workflow-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.abr-step-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.52rem 0.75rem;
+  border-radius: var(--radius-xs);
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.79rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.abr-step-chip__num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: var(--bg-muted);
+  color: var(--text-primary);
+  flex-shrink: 0;
+}
+
+.abr-step-chip.is-done {
+  background: var(--status-ok-soft);
+  border-color: hsl(156, 46%, 75%);
+  color: var(--status-ok);
+}
+
+.abr-step-chip.is-done .abr-step-chip__num {
+  background: var(--status-ok);
+  color: #ffffff;
+}
+
+.abr-step-chip.is-active {
+  background: var(--accent-primary-soft);
+  border-color: hsl(194, 48%, 74%);
+  color: var(--accent-primary);
+}
+
+.abr-step-chip.is-active .abr-step-chip__num {
+  background: var(--accent-primary);
+  color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   2. Adım 1 Paneli: Hasta Hazırlığı, Elektrot Montajı & Empedans Ölçer
+   -------------------------------------------------------------------------- */
+
+.abr-prep-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+.abr-montage-box {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  gap: 1.1rem;
+  align-items: center;
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.95rem;
+}
+
+.abr-head-svg-wrap {
+  background: hsl(210, 24%, 14%);
+  border: 1px solid var(--console-border);
+  border-radius: var(--radius-sm);
+  padding: 0.55rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.abr-head-svg {
+  width: 100%;
+  max-width: 210px;
+  height: auto;
+  user-select: none;
+}
+
+.abr-electrode-node {
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.abr-electrode-node:hover {
+  opacity: 0.88;
+}
+
+.abr-svg-caption {
+  margin-top: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--console-muted);
+  text-align: center;
+}
+
+.abr-prep-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.abr-prep-btn-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+}
+
+.abr-prep-btn {
+  width: 100%;
+  justify-content: space-between;
+  text-align: left;
+  padding: 0.56rem 0.85rem;
+  font-size: 0.82rem;
+}
+
+.abr-site-legend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem;
+  margin-top: 0.25rem;
+}
+
+.abr-site-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  padding: 0.32rem 0.55rem;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  font-size: 0.74rem;
+  cursor: pointer;
+}
+
+.abr-site-pill:hover {
+  background: var(--bg-subtle);
+}
+
+.abr-site-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.abr-site-dot--cz {
+  background: #f8fafc;
+  border: 2px solid #dc2626;
+}
+
+.abr-site-dot--fpz {
+  background: #16a34a;
+}
+
+.abr-site-dot--m2 {
+  background: var(--ear-right);
+}
+
+.abr-site-dot--m1 {
+  background: var(--ear-left);
+}
+
+/* Empedans Ölçer & Canlı EEG Kutusu */
+.abr-impedance-console {
+  background: var(--bg-console);
+  color: var(--console-text);
+  border: 1px solid var(--console-border);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.abr-imp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.abr-imp-title {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--console-text);
+}
+
+.abr-imp-meters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem 0.85rem;
+}
+
+.abr-imp-row {
+  background: var(--bg-console-panel);
+  border: 1px solid var(--console-border);
+  border-radius: var(--radius-xs);
+  padding: 0.45rem 0.6rem;
+}
+
+.abr-imp-row__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  margin-bottom: 0.3rem;
+}
+
+.abr-imp-bar-track {
+  height: 7px;
+  border-radius: 3px;
+  background: hsl(210, 26%, 10%);
+  overflow: hidden;
+}
+
+.abr-imp-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.abr-imp-bar-fill.is-ok {
+  background: hsl(156, 70%, 44%);
+}
+
+.abr-imp-bar-fill.is-warn {
+  background: hsl(38, 90%, 52%);
+}
+
+.abr-imp-bar-fill.is-danger {
+  background: hsl(354, 78%, 54%);
+}
+
+.abr-eeg-box {
+  background: var(--bg-console-panel);
+  border: 1px solid var(--console-border);
+  border-radius: var(--radius-xs);
+  padding: 0.65rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.abr-eeg-toggle-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem;
+}
+
+.abr-eeg-meter-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.abr-eeg-meter-labels {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  color: var(--console-muted);
+}
+
+.abr-eeg-track {
+  position: relative;
+  height: 10px;
+  background: hsl(208, 30%, 9%);
+  border: 1px solid hsl(210, 18%, 25%);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.abr-eeg-fill {
+  height: 100%;
+  transition: width 0.18s ease, background-color 0.18s ease;
+  background: hsl(160, 70%, 44%);
+}
+
+.abr-eeg-fill.is-rejecting {
+  background: hsl(354, 80%, 55%);
+}
+
+/* ±20 µV Artefakt Reddi Eşik Çizgisi (%40 pozisyonu: 50 µV tam ölçekte 20 µV) */
+.abr-eeg-threshold-tick {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 40%;
+  width: 2px;
+  background: hsl(42, 95%, 58%);
+  z-index: 2;
+}
+
+/* --------------------------------------------------------------------------
+   3. Ana Cihaz Şasisi: Adım 2 (Kontrol Konsolu) + Adım 3 (Osiloskop & Analiz)
+   -------------------------------------------------------------------------- */
+
+.abr-main-chassis {
+  display: grid;
+  grid-template-columns: 370px minmax(0, 1fr);
+  gap: 1.15rem;
+  align-items: start;
+}
+
+.abr-console-column {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.abr-subpanel-title {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: hsl(192, 65%, 72%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.abr-control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 0.7rem;
+}
+
+.abr-control-group:last-child {
+  margin-bottom: 0;
+}
+
+.abr-control-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--console-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.abr-btn-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.42rem;
+}
+
+.abr-btn-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.38rem;
+}
+
+.abr-btn-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.36rem;
+}
+
+.abr-console-select {
+  width: 100%;
+  background: var(--bg-console-raised);
+  color: var(--console-text);
+  border: 1px solid hsl(210, 16%, 32%);
+  border-radius: var(--radius-xs);
+  padding: 0.46rem 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.abr-console-select:focus-visible {
+  outline: 2px solid var(--accent-teal-bright);
+  outline-offset: 1px;
+}
+
+/* Şiddet (dB nHL) Dijital Göstergesi */
+.abr-intensity-box {
+  background: var(--bg-console-screen);
+  border: 1px solid hsl(206, 24%, 23%);
+  border-radius: var(--radius-xs);
+  padding: 0.65rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.abr-intensity-lcd {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.abr-intensity-val {
+  font-family: var(--font-mono);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.abr-intensity-unit {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: hsl(186, 72%, 64%);
+  font-weight: 600;
+}
+
+.abr-intensity-slider {
+  width: 100%;
+  accent-color: hsl(186, 76%, 44%);
+  cursor: pointer;
+}
+
+/* Hortum Kıskaçlama (Clamp Tube) & Monitör Anahtarları */
+.abr-clamp-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.5rem 0.65rem;
+  border-radius: var(--radius-xs);
+  background: hsl(210, 22%, 14%);
+  border: 1px solid hsl(210, 16%, 28%);
+  font-size: 0.77rem;
+  font-weight: 600;
+  color: var(--console-text);
+  cursor: pointer;
+  margin-top: 0.35rem;
+}
+
+.abr-clamp-toggle.is-clamped {
+  background: rgba(217, 119, 6, 0.2);
+  border-color: hsl(38, 88%, 52%);
+  color: hsl(42, 96%, 78%);
+}
+
+.abr-clamp-toggle input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  accent-color: hsl(38, 90%, 50%);
+  cursor: pointer;
+}
+
+.abr-filter-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+/* Kayıt Aksiyon Tuşları */
+.abr-acquire-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+}
+
+.abr-btn-record {
+  appearance: none;
+  width: 100%;
+  padding: 0.72rem 0.9rem;
+  border-radius: var(--radius-xs);
+  border: 1px solid hsl(158, 64%, 44%);
+  background: hsl(160, 72%, 27%);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.86rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.abr-btn-record:hover {
+  background: hsl(160, 74%, 23%);
+}
+
+.abr-btn-record.is-recording {
+  background: hsl(354, 72%, 40%);
+  border-color: hsl(354, 82%, 62%);
+}
+
+.abr-btn-fast {
+  background: hsl(194, 74%, 27%);
+  border-color: hsl(188, 68%, 48%);
+  color: #ffffff;
+}
+
+.abr-btn-fast:hover {
+  background: hsl(194, 78%, 22%);
+}
+
+/* --------------------------------------------------------------------------
+   4. Adım 3: Çoklu Traseli Osiloskop Ekranı, Kürsör Çubuğu & L-I Grafiği
+   -------------------------------------------------------------------------- */
+
+.abr-display-column {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.abr-scope-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  background: var(--bg-console-panel);
+  border: 1px solid var(--console-border);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.85rem;
+}
+
+.abr-sweep-telemetry {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.abr-sweep-progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.abr-sweep-progress-bar {
+  width: 110px;
+  height: 8px;
+  background: hsl(208, 30%, 9%);
+  border: 1px solid hsl(210, 18%, 26%);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.abr-sweep-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: hsl(186, 76%, 46%);
+  transition: width 0.08s linear;
+}
+
+.abr-scope-view-btns {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+/* Osiloskop Ekran Çerçevesi */
+.abr-scope-screen {
+  border-radius: var(--radius-sm);
+  border: 1px solid hsl(206, 24%, 24%);
+  background: hsl(206, 34%, 8%);
+  position: relative;
+}
+
+.abr-oscilloscope-canvas {
+  width: 100%;
+  height: 420px;
+  display: block;
+  cursor: crosshair;
+}
+
+/* Kayıtlı Trase Seçim Şeridi */
+.abr-trace-strip {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  padding: 0.55rem 0.75rem;
+  background: hsl(208, 26%, 12%);
+  border-top: 1px solid hsl(208, 20%, 20%);
+  min-height: 42px;
+}
+
+.abr-trace-chip {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.28rem 0.58rem;
+  border-radius: var(--radius-xs);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: var(--bg-console-panel);
+  color: var(--console-text);
+  border: 1px solid hsl(210, 16%, 28%);
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.abr-trace-chip:hover {
+  background: var(--bg-console-raised);
+}
+
+.abr-trace-chip--right {
+  border-left: 3px solid hsl(354, 82%, 56%);
+}
+
+.abr-trace-chip--left {
+  border-left: 3px solid hsl(212, 88%, 58%);
+}
+
+.abr-trace-chip.is-selected {
+  background: hsl(206, 26%, 24%);
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+/* Dalga Kürsör İşaretleme Araç Çubuğu */
+.abr-cursor-toolbar {
+  background: var(--bg-console-panel);
+  border: 1px solid var(--console-border);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.abr-cursor-group {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.abr-cursor-label {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: var(--console-muted);
+  margin-right: 0.25rem;
+}
+
+.abr-marker-btn {
+  font-family: var(--font-mono);
+  min-width: 38px;
+  text-align: center;
+}
+
+.abr-cursor-hint {
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: var(--radius-xs);
+  background: hsl(208, 25%, 13%);
+  border-left: 3px solid hsl(186, 76%, 45%);
+  font-size: 0.77rem;
+  color: hsl(202, 24%, 88%);
+  line-height: 1.45;
+}
+
+/* Alt Analitik Izgara: Sol = Ölçüm & İnterpik Latans Tablosu | Sağ = L-I Fonksiyon Grafiği */
+.abr-analytics-grid {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: 0.85rem;
+  align-items: stretch;
+}
+
+.abr-metrics-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin-bottom: 0.7rem;
+}
+
+.abr-metric-box {
+  background: hsl(208, 26%, 12%);
+  border: 1px solid hsl(210, 16%, 25%);
+  border-radius: var(--radius-xs);
+  padding: 0.48rem 0.55rem;
+}
+
+.abr-metric-box__lbl {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  color: var(--console-muted);
+  text-transform: uppercase;
+}
+
+.abr-metric-box__val {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-top: 0.12rem;
+}
+
+.abr-metric-box__badge {
+  display: inline-block;
+  margin-top: 0.18rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.08rem 0.35rem;
+  border-radius: 3px;
+}
+
+.abr-metric-box__badge--ok {
+  background: rgba(16, 185, 129, 0.18);
+  color: hsl(156, 76%, 68%);
+}
+
+.abr-metric-box__badge--warn {
+  background: rgba(239, 68, 68, 0.22);
+  color: hsl(354, 92%, 78%);
+}
+
+.abr-console-table-wrap {
+  overflow-x: auto;
+  border: 1px solid hsl(210, 16%, 25%);
+  border-radius: var(--radius-xs);
+  max-height: 195px;
+  overflow-y: auto;
+}
+
+.abr-console-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  color: var(--console-text);
+}
+
+.abr-console-table th,
+.abr-console-table td {
+  padding: 0.4rem 0.5rem;
+  text-align: left;
+  border-bottom: 1px solid hsl(210, 16%, 22%);
+  white-space: nowrap;
+}
+
+.abr-console-table th {
+  background: hsl(210, 24%, 12%);
+  color: var(--console-muted);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  position: sticky;
+  top: 0;
+}
+
+.abr-console-table tr.is-active-row {
+  background: rgba(34, 184, 207, 0.13);
+}
+
+.abr-li-canvas-wrap {
+  background: hsl(206, 34%, 8%);
+  border: 1px solid hsl(206, 24%, 23%);
+  border-radius: var(--radius-xs);
+  padding: 0.35rem;
+}
+
+.abr-li-canvas {
+  width: 100%;
+  height: 235px;
+  display: block;
+}
+
+.abr-li-legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  color: var(--console-muted);
+}
+
+/* --------------------------------------------------------------------------
+   5. Adım 4 Paneli: Klinik Raporlama & Simülasyon Değerlendirme
+   -------------------------------------------------------------------------- */
+
+.abr-report-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.abr-report-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+  margin-bottom: 0.85rem;
+}
+
+.abr-ear-select-card {
+  padding: 0.75rem 0.85rem;
+  border-radius: var(--radius-xs);
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+}
+
+.abr-ear-select-card--right {
+  border-top: 3px solid var(--ear-right);
+}
+
+.abr-ear-select-card--left {
+  border-top: 3px solid var(--ear-left);
+}
+
+.abr-report-textarea {
+  width: 100%;
+  min-height: 84px;
+  resize: vertical;
+  padding: 0.55rem 0.7rem;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 0.84rem;
+  line-height: 1.48;
+}
+
+.abr-report-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  margin-top: 0.85rem;
+}
+
+.abr-eval-box {
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.abr-eval-score-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 0.95rem;
+  border-radius: var(--radius-xs);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.abr-eval-score-num {
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+}
+
+.abr-eval-checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.abr-eval-item {
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radius-xs);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.83rem;
+  line-height: 1.48;
+}
+
+.abr-eval-item--pass {
+  border-left: 4px solid var(--status-ok);
+}
+
+.abr-eval-item--warn {
+  border-left: 4px solid var(--status-warn);
+}
+
+.abr-eval-item--fail {
+  border-left: 4px solid var(--status-danger);
+}
+
+/* --------------------------------------------------------------------------
+   Duyarlı Kırılım Noktaları
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1180px) {
+  .abr-patient-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .abr-main-chassis {
+    grid-template-columns: 1fr;
+  }
+
+  .abr-analytics-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 920px) {
+  .abr-patient-dossier,
+  .abr-prep-grid,
+  .abr-report-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .abr-workflow-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .abr-patient-tabs,
+  .abr-workflow-bar,
+  .abr-montage-box,
+  .abr-imp-meters,
+  .abr-report-form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .abr-metrics-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .abr-oscilloscope-canvas {
+    height: 340px;
+  }
+}

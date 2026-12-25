@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Türkiye Odyoloji — Klinik Odyoloji, KBB Akademisi &amp; Simülasyon Laboratuvarı</title>
+  <meta
+    name="description"
+    content="Türkiye Odyoloji: Online saf ses işitme tarama testi, uçtan uca BERA/ABR iş istasyonu simülatörü, 2 kanallı klinik odyometre ve maskeleme konsolu, işitme cihazı fitting &amp; REM simülatörü, kapsamlı KBB/ENT dersleri ve vaka konseyi."
+  />
+  <meta name="theme-color" content="#0c5c70" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c5c70'/%3E%3Cpath d='M9 14a7 7 0 1 1 14 0c0 4-2.5 6-3.8 8.3-.7 1.3-1.4 3.2-3.2 3.2-1.8 0-2.8-1.5-2.8-3.2' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E"
+  />
+
+  <!-- Google Fonts: Plus Jakarta Sans, Source Serif 4 & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Klinik Tasarım Sistemi & Modül Stilleri -->
+  <link rel="stylesheet" href="./css/styles.css" />
+  <link rel="stylesheet" href="./css/hearing-test.css" />
+  <link rel="stylesheet" href="./css/abr.css" />
+  <link rel="stylesheet" href="./css/audiometer.css" />
+  <link rel="stylesheet" href="./css/hearing-aid.css" />
+  <link rel="stylesheet" href="./css/academy.css" />
+</head>
+<body>
+  <!-- Üst Klinik Bilgi & Instagram Topluluk Çubuğu -->
+  <div class="clinical-topbar">
+    <div class="clinical-topbar__inner">
+      <div class="clinical-topbar__meta">
+        <span>Klinik Odyoloji, KBB (ENT) Eğitimi &amp; Akustik Simülasyon Merkezi</span>
+        <span class="mono-readout">ANSI S3.6 / ISO 8253 Standart Semboloji</span>
+      </div>
+      <a
+        href="https://www.instagram.com/turkiyeodyoloji/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="clinical-topbar__ig"
+        id="topbar-ig-link"
+      >
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+        <span id="topbar-ig-handle">@turkiyeodyoloji</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Ana Navigasyon Başlığı -->
+  <header class="site-header">
+    <div class="site-header__inner">
+      <button type="button" class="brand-logo" id="nav-brand-home" data-route="home" aria-label="Türkiye Odyoloji Ana Sayfa">
+        <span class="brand-logo__mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 10a6 6 0 1 1 12 0c0 3.5-2.2 5.2-3.3 7.2-.6 1.1-1.2 2.8-2.7 2.8-1.6 0-2.5-1.3-2.5-2.8"></path>
+            <path d="M9.5 10a2.5 2.5 0 0 1 5 0c0 1.5-1.2 2.3-1.8 3.5"></path>
+            <path d="M2 10h1.5M20.5 10H22"></path>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-logo__title">Türkiye Odyoloji</span>
+          <span class="brand-logo__subtitle">KBB &amp; Klinik Odyoloji Simülasyon Platformu</span>
+        </span>
+      </button>
+
+      <button type="button" class="mobile-menu-btn" id="mobile-nav-toggle" aria-expanded="false" aria-controls="primary-navigation">
+        Menü ▾
+      </button>
+
+      <nav class="main-nav" id="primary-navigation" aria-label="Ana Modüller">
+        <button type="button" class="nav-tab is-active" id="nav-btn-home" data-route="home">
+          Ana Sayfa
+        </button>
+        <button type="button" class="nav-tab" id="nav-btn-hearing-test" data-route="hearing-test">
+          İşitme Testi
+        </button>
+        <button type="button" class="nav-tab" id="nav-btn-abr-sim" data-route="abr-sim">
+          BERA / ABR Simülatörü
+        </button>
+        <button type="button" class="nav-tab" id="nav-btn-audiometer-sim" data-route="audiometer-sim">
+          Klinik Odyometre
+        </button>
+        <button type="button" class="nav-tab" id="nav-btn-hearing-aid-sim" data-route="hearing-aid-sim">
+          İşitme Cihazı &amp; REM
+        </button>
+        <button type="button" class="nav-tab" id="nav-btn-academy" data-route="academy">
+          KBB &amp; Dersler
+        </button>
+        <button type="button" class="nav-tab" id="nav-btn-masking" data-route="masking">
+          Maskeleme
+        </button>
+        <button type="button" class="nav-tab" id="nav-btn-cases" data-route="cases">
+          Vakalar
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Ana Uygulama Çalışma Alanı -->
+  <main class="app-main" id="app-main-content">
+    <!-- 1. GÖRÜNÜM: ANA SAYFA & KLİNİK VİTRİN -->
+    <section class="app-view is-active" id="view-home" aria-labelledby="hero-main-heading">
+      <div class="hero-layout">
+        <div>
+          <p class="hero-kicker">TÜRKİYE ODYOLOJİ AKADEMİ &amp; SİMÜLASYON MERKEZİ</p>
+          <h1 class="hero-heading" id="hero-main-heading">
+            Klinik Odyoloji, KBB Bilimi ve Gerçekçi Cihaz Simülasyonları Tek Platformda
+          </h1>
+          <p class="hero-description">
+            Saf ses işitme taramasından elektrot montajlı BERA/ABR iş istasyonuna, 2 kanallı klinik odyometre ve
+            Hood plato maskelemesinden gerçek kulak ölçümü (REM) destekli işitme cihazı fitting uygulamasına kadar
+            tüm odyoloji ve KBB pratiğini interaktif olarak deneyimleyin.
+          </p>
+
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" id="hero-cta-abr" data-route="abr-sim">
+              BERA / ABR Simülatörünü Aç
+            </button>
+            <button type="button" class="btn btn-secondary" id="hero-cta-audiometer" data-route="audiometer-sim">
+              2 Kanallı Odyometre Konsolu
+            </button>
+            <button type="button" class="btn btn-subtle" id="hero-cta-hearing-test" data-route="hearing-test">
+              Online İşitme Testi Yap
+            </button>
+          </div>
+
+          <div class="hero-metrics">
+            <div>
+              <span class="hero-metric__val">4 Simülatör</span>
+              <span class="hero-metric__lbl">ABR, Odyometre, Fitting, Tarama</span>
+            </div>
+            <div>
+              <span class="hero-metric__val">8 Ana Ders</span>
+              <span class="hero-metric__lbl">KBB, Maskeleme, VNG, OAE, İmplant</span>
+            </div>
+            <div>
+              <span class="hero-metric__val">12+ Sanal Hasta</span>
+              <span class="hero-metric__lbl">ANSD, Schwannom, Otoskleroz, EOM</span>
+            </div>
+            <div>
+              <span class="hero-metric__val">Web Audio DSP</span>
+              <span class="hero-metric__lbl">Gerçek zamanlı akustik uyaranlar</span>
+            </div>
+          </div>
+        </div>
+
+        <figure class="hero-figure">
+          <img
+            src="./assets/clinical-hero.jpg"
+            alt="Modern klinik odyoloji iş istasyonu, iki kanallı odyometre konsolu, insert kulaklıklar, RIC işitme cihazı ve anatomik koklea modeli"
+            width="960"
+            height="540"
+          />
+          <figcaption class="hero-figure__caption">
+            <span>Klinik Akustik &amp; Elektrofizyoloji Simülasyon Ortamı</span>
+            <span class="mono-readout">250–8000 Hz · dB HL / nHL</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- 6 Temel Klinik Modül Kartı -->
+      <div class="module-showcase-grid">
+        <article class="module-entry-card">
+          <div>
+            <span class="module-entry-card__code">SİMÜLASYON 01 · ELEKTROFİZYOLOJİ</span>
+            <h2 class="module-entry-card__title">BERA / ABR İş İstasyonu Simülatörü</h2>
+            <p class="module-entry-card__desc">
+              Nuprep cilt temizliği, Cz-Fpz-M1-M2 elektrot montajı ve kΩ empedans ölçümünden Klik/Tone-Burst
+              averajlamaya, CM tüp kıskaçlamadan I-III-V dalga kürsör işaretlemesine kadar tam klinik BERA deneyimi.
+            </p>
+            <ul class="module-entry-card__specs">
+              <li class="spec-tag">5 Klinik Hasta</li>
+              <li class="spec-tag">Rarefaction / Condensation</li>
+              <li class="spec-tag">I-III-V &amp; IT5 Analizi</li>
+            </ul>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="card-open-abr" data-route="abr-sim">
+            ABR Laboratuvarına Gir →
+          </button>
+        </article>
+
+        <article class="module-entry-card">
+          <div>
+            <span class="module-entry-card__code">SİMÜLASYON 02 · PSİKOAKUSTİK</span>
+            <h2 class="module-entry-card__title">2 Kanallı Klinik Odyometre &amp; Tuş Rehberi</h2>
+            <p class="module-entry-card__desc">
+              Odyometri cihazının tüm tuşlarını ve kadranlarını etkileşimli öğrenin; gölge eğrisi (shadow curve),
+              interaural atenüasyon, oklüzyon etkisi ve Hood plato maskelemesini sanal hastalarda uygulayın.
+            </p>
+            <ul class="module-entry-card__specs">
+              <li class="spec-tag">Tuş Öğrenme Modu</li>
+              <li class="spec-tag">TDH-39 / ER-3A / B-71</li>
+              <li class="spec-tag">NBN Plato Maskeleme</li>
+            </ul>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="card-open-audiometer" data-route="audiometer-sim">
+            Odyometre Konsolunu Aç →
+          </button>
+        </article>
+
+        <article class="module-entry-card">
+          <div>
+            <span class="module-entry-card__code">SİMÜLASYON 03 · AMPLİFİKASYON</span>
+            <h2 class="module-entry-card__title">İşitme Cihazı, Kalıp Akustiği &amp; REM Fitting</h2>
+            <p class="module-entry-card__desc">
+              RIC, BTE ve CIC cihazların tuşlarını, vent/boynuz/damper akustiğini inceleyin; NAL-NL2 ve DSL v5.0
+              hedeflerine göre 6 bantta hastaya cihaz takıp REAR SPL-o-gram ve canlı ses DSP farkını dinleyin.
+            </p>
+            <ul class="module-entry-card__specs">
+              <li class="spec-tag">RIC / BTE / CIC Tuşları</li>
+              <li class="spec-tag">NAL-NL2 &amp; DSL v5.0</li>
+              <li class="spec-tag">Canlı Cihazlı Dinleme</li>
+            </ul>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="card-open-ha" data-route="hearing-aid-sim">
+            İşitme Cihazı Stüdyosu →
+          </button>
+        </article>
+
+        <article class="module-entry-card">
+          <div>
+            <span class="module-entry-card__code">MODÜL 04 · WEB AUDIO TARAMA</span>
+            <h2 class="module-entry-card__title">Online Saf Ses İşitme Tarama Testi</h2>
+            <p class="module-entry-card__desc">
+              Kulaklık stereo doğrulaması ve Modifiye Hughson-Westlake protokolüyle kendi sağ ve sol kulak
+              eşiklerinizi 250–8000 Hz aralığında tarayın, konuşma muzu üzerinde odyogramınızı indirin.
+            </p>
+            <ul class="module-entry-card__specs">
+              <li class="spec-tag">Stereo Kalibrasyon</li>
+              <li class="spec-tag">250–8000 Hz</li>
+              <li class="spec-tag">PNG &amp; PDF Rapor</li>
+            </ul>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="card-open-ht" data-route="hearing-test">
+            İşitme Taramasına Başla →
+          </button>
+        </article>
+
+        <article class="module-entry-card">
+          <div>
+            <span class="module-entry-card__code">MODÜL 05 · KBB &amp; ODYOLOJİ DERSLERİ</span>
+            <h2 class="module-entry-card__title">Kapsamlı Odyoloji &amp; KBB (ENT) Ansiklopedisi</h2>
+            <p class="module-entry-card__desc">
+              Koklear fizyoloji, santral işitme yolları, timpanometri, akustik refleks, OAE, ABR/ASSR/EcochG,
+              vestibüler testler (VNG, vHIT, VEMP, BPPV) ve tüm KBB patolojilerini içeren akademik ders kütüphanesi.
+            </p>
+            <ul class="module-entry-card__specs">
+              <li class="spec-tag">8 Akademik Bölüm</li>
+              <li class="spec-tag">SVG Diyagramlar</li>
+              <li class="spec-tag">Konu Sonu Quizler</li>
+            </ul>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="card-open-academy" data-route="academy">
+            Ders Kütüphanesini İncele →
+          </button>
+        </article>
+
+        <article class="module-entry-card">
+          <div>
+            <span class="module-entry-card__code">MODÜL 06 · MASKELEME &amp; VAKA KONSEYİ</span>
+            <h2 class="module-entry-card__title">Canlı Maskeleme Hesaplayıcı &amp; Klinik Vakalar</h2>
+            <p class="module-entry-card__desc">
+              HY/KY eşiklerine göre başlangıç etkin maske, oklüzyon etkisi ve overmasking sınırını anında hesaplayın;
+              8 gerçekçi KBB-Odyoloji vakasında ayırıcı tanı kararlarınızı sınayın.
+            </p>
+            <ul class="module-entry-card__specs">
+              <li class="spec-tag">Masking Dilemma Tespiti</li>
+              <li class="spec-tag">8 Klinik Vaka</li>
+              <li class="spec-tag">Ayırıcı Tanı Puanı</li>
+            </ul>
+          </div>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary btn-sm" id="card-open-masking" data-route="masking">
+              Maskeleme Hesaplayıcı
+            </button>
+            <button type="button" class="btn btn-subtle btn-sm" id="card-open-cases" data-route="cases">
+              Vaka Konseyi →
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Instagram Topluluk & Hızlı Klinik Hap Bilgiler Bölümü -->
+      <section class="ig-community-band" aria-labelledby="ig-section-heading">
+        <div class="ig-community-band__top">
+          <div>
+            <span class="section-kicker">INSTAGRAM AKADEMİK TOPLULUK ENTEGRASYONU</span>
+            <h2 style="margin:0; font-family:var(--font-serif); font-size:1.45rem;" id="ig-section-heading">
+              Türkiye Odyoloji Instagram Serileri &amp; Hızlı Klinik Kartlar
+            </h2>
+          </div>
+
+          <div class="ig-handle-editor">
+            <a
+              href="https://www.instagram.com/turkiyeodyoloji/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary btn-sm"
+              id="ig-profile-cta"
+            >
+              Instagram'da Takip Et (<span id="ig-cta-handle">@turkiyeodyoloji</span>)
+            </a>
+            <button type="button" class="btn btn-subtle btn-sm" id="ig-edit-toggle-btn">
+              Hesap Adını Güncelle
+            </button>
+          </div>
+        </div>
+
+        <div id="ig-editor-drawer" style="display:none; margin-bottom:1.25rem; padding:0.9rem 1rem; background:var(--bg-subtle); border:1px solid var(--border-subtle); border-radius:var(--radius-sm);">
+          <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap;">
+            <label for="ig-handle-input" style="font-size:0.83rem; font-weight:600;">Instagram Kullanıcı Adınız:</label>
+            <input
+              type="text"
+              id="ig-handle-input"
+              class="form-input"
+              value="turkiyeodyoloji"
+              placeholder="turkiyeodyoloji"
+              style="max-width:220px;"
+            />
+            <button type="button" class="btn btn-primary btn-sm" id="ig-save-handle-btn">Kaydet</button>
+          </div>
+        </div>
+
+        <div class="ig-notes-grid">
+          <article class="ig-note-card">
+            <div>
+              <span class="ig-note-card__cat">KLİNİK İPUCU #01 · MASKELEME</span>
+              <h3 class="ig-note-card__title">Kemik Yolunda IA = 0 dB Kuralı</h3>
+              <p class="ig-note-card__body">
+                Kemik vibratör (B-71) kafatasını bir bütün olarak titreştirdiği için interaural atenüasyon 0 dB kabul edilir; test kulağında ABG ≥ 15 dB ise mutlaka karşı kulak maskelenmelidir.
+              </p>
+            </div>
+            <button type="button" class="btn btn-subtle btn-sm" data-route="masking">Hesaplayıcıda Dene →</button>
+          </article>
+
+          <article class="ig-note-card">
+            <div>
+              <span class="ig-note-card__cat">KLİNİK İPUCU #02 · BERA / ANSD</span>
+              <h3 class="ig-note-card__title">OAE Var + ABR Yok = ANSD Şüphesi</h3>
+              <p class="ig-note-card__body">
+                Yenidoğan yoğun bakım bebeklerinde yalnızca OAE ile tarama yeterli değildir. Rarefaction ve Condensation ayrı kaydedilerek faz değiştiren Koklear Mikrofonik (CM) aranmalıdır.
+              </p>
+            </div>
+            <button type="button" class="btn btn-subtle btn-sm" data-route="abr-sim">ABR Vaka 5'te Gör →</button>
+          </article>
+
+          <article class="ig-note-card">
+            <div>
+              <span class="ig-note-card__cat">KLİNİK İPUCU #03 · İMMİTANSMETRİ</span>
+              <h3 class="ig-note-card__title">Tip B Timpanogramda ECV Ayrımı</h3>
+              <p class="ig-note-card__body">
+                Düz (Tip B) eğride dış kulak yolu hacmi (ECV) düşükse buşon/prob tıkanıklığı, normalse efüzyonlu otitis media, yüksekse (&gt;2.5 ml) zar perforasyonu veya açık ventilasyon tüpü düşünülür.
+              </p>
+            </div>
+            <button type="button" class="btn btn-subtle btn-sm" data-route="academy">İmmitansmetri Dersi →</button>
+          </article>
+
+          <article class="ig-note-card">
+            <div>
+              <span class="ig-note-card__cat">KLİNİK İPUCU #04 · İŞİTME CİHAZI</span>
+              <h3 class="ig-note-card__title">Oklüzyon Etkisi ve Vent Çapı</h3>
+              <p class="ig-note-card__body">
+                500 Hz ve altı eşikleri normal (&le;25 dB HL) olan presbiakuzi hastasına kapalı kalıp uygulanırsa kendi sesi fıçıda gibi yankılanır; açık kubbe veya geniş vent (&ge;2.5 mm) seçilmelidir.
+              </p>
+            </div>
+            <button type="button" class="btn btn-subtle btn-sm" data-route="hearing-aid-sim">Fitting Stüdyosu →</button>
+          </article>
+        </div>
+      </section>
+    </section>
+
+    <!-- 2. GÖRÜNÜM: ONLINE İŞİTME TARAMA TESTİ -->
+    <section class="app-view" id="view-hearing-test" aria-label="Online İşitme Tarama Testi"></section>
+
+    <!-- 3. GÖRÜNÜM: BERA / ABR İŞ İSTASYONU SİMÜLATÖRÜ -->
+    <section class="app-view" id="view-abr-sim" aria-label="BERA ve ABR Simülatörü"></section>
+
+    <!-- 4. GÖRÜNÜM: 2 KANALLI KLİNİK ODYOMETRE SİMÜLATÖRÜ -->
+    <section class="app-view" id="view-audiometer-sim" aria-label="Klinik Odyometre Kontrol Paneli Simülatörü"></section>
+
+    <!-- 5. GÖRÜNÜM: İŞİTME CİHAZI & REM FITTING SİMÜLATÖRÜ -->
+    <section class="app-view" id="view-hearing-aid-sim" aria-label="İşitme Cihazı ve REM Fitting Simülatörü"></section>
+
+    <!-- 6. GÖRÜNÜM: KBB & ODYOLOJİ AKADEMİSİ, MASKELEME & VAKA KONSEYİ -->
+    <section class="app-view" id="view-academy" aria-label="KBB ve Odyoloji Akademisi"></section>
+  </main>
+
+  <!-- Klinik Alt Bilgi -->
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div>
+        <h3>Türkiye Odyoloji — Klinik Eğitim &amp; Simülasyon Platformu</h3>
+        <p>
+          Odyoloji öğrencileri, odyologlar, KBB uzmanlık öğrencileri ve işitme sağlığı konusunda doğru bilgiye
+          ulaşmak isteyen danışanlar için geliştirilmiş kapsamlı Türkçe dijital referans ve simülasyon merkezi.
+        </p>
+      </div>
+
+      <div>
+        <h4>İnteraktif Simülatörler</h4>
+        <ul class="footer-links">
+          <li><button type="button" data-route="hearing-test">Online Saf Ses İşitme Testi</button></li>
+          <li><button type="button" data-route="abr-sim">BERA / ABR Klinik İş İstasyonu</button></li>
+          <li><button type="button" data-route="audiometer-sim">2 Kanallı Odyometre &amp; Maskeleme</button></li>
+          <li><button type="button" data-route="hearing-aid-sim">İşitme Cihazı Fitting &amp; REM</button></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Akademi &amp; İletişim</h4>
+        <ul class="footer-links">
+          <li><button type="button" data-route="academy">Odyoloji &amp; KBB (ENT) Dersleri</button></li>
+          <li><button type="button" data-route="masking">Hood Plato Maskeleme Hesaplayıcı</button></li>
+          <li><button type="button" data-route="cases">İnteraktif Klinik Vaka Konseyi</button></li>
+          <li>
+            <a href="https://www.instagram.com/turkiyeodyoloji/" target="_blank" rel="noopener noreferrer" id="footer-ig-link">
+              Instagram: @turkiyeodyoloji
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="site-footer__bottom">
+      <span>© 2026 Türkiye Odyoloji · Tüm klinik simülasyonlar eğitim ve akademik pratik amaçlıdır.</span>
+      <span>Tıbbi tanı ve tedavi için KBB Uzmanı ve Klinik Odyolog muayenesi esastır.</span>
+    </div>
+  </footer>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

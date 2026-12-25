@@ -1,0 +1,949 @@
+/* ==========================================================================
+   TÜRKİYE ODYOLOJİ — Klinik Odyoloji, KBB Akademisi & Simülasyon Platformu
+   Tasarım Sistemi ve Enstrüman Arayüz Stilleri (Vanilla CSS)
+   ========================================================================== */
+
+:root {
+  /* Yüzey & Zemin Tonları (Sıcak Alabaster & Klinik Beyaz) */
+  --bg-page: hsl(200, 20%, 97.5%);
+  --bg-surface: #ffffff;
+  --bg-subtle: hsl(202, 22%, 94.5%);
+  --bg-muted: hsl(204, 18%, 91%);
+
+  /* Klinik Cihaz Konsolu Tonları (Anodize Koyu Arduvaz & Osiloskop Ekranı) */
+  --bg-console: hsl(210, 24%, 13%);
+  --bg-console-panel: hsl(210, 21%, 17%);
+  --bg-console-raised: hsl(210, 19%, 22%);
+  --bg-console-screen: hsl(206, 32%, 9%);
+  --console-border: hsl(210, 16%, 27%);
+  --console-text: hsl(204, 24%, 93%);
+  --console-muted: hsl(208, 14%, 66%);
+
+  /* Tipografi Renkleri */
+  --text-primary: hsl(210, 36%, 12%);
+  --text-secondary: hsl(210, 17%, 34%);
+  --text-muted: hsl(210, 12%, 50%);
+
+  /* Kurumsal Klinik Aksan (Derin Medikal Petrol / Teal) */
+  --accent-primary: hsl(194, 80%, 24%);
+  --accent-primary-hover: hsl(194, 84%, 19%);
+  --accent-primary-soft: hsl(194, 52%, 93%);
+  --accent-teal-bright: hsl(186, 76%, 44%);
+
+  /* Uluslararası Odyolojik Kulak Renk Standartları (ANSI S3.6 / ISO 8253) */
+  --ear-right: hsl(354, 75%, 47%);
+  --ear-right-soft: hsl(354, 82%, 95%);
+  --ear-left: hsl(214, 82%, 45%);
+  --ear-left-soft: hsl(214, 86%, 95%);
+
+  /* Klinik Durum Göstergeleri */
+  --status-ok: hsl(156, 72%, 32%);
+  --status-ok-soft: hsl(156, 58%, 93%);
+  --status-warn: hsl(36, 88%, 41%);
+  --status-warn-soft: hsl(38, 86%, 94%);
+  --status-danger: hsl(354, 75%, 46%);
+  --status-danger-soft: hsl(354, 82%, 95%);
+
+  /* Kenarlıklar ve Gölgeler */
+  --border-subtle: hsl(206, 18%, 88%);
+  --border-strong: hsl(206, 18%, 77%);
+  --shadow-xs: 0 1px 2px rgba(15, 28, 38, 0.04);
+  --shadow-sm: 0 2px 8px rgba(15, 28, 38, 0.06), 0 1px 2px rgba(15, 28, 38, 0.04);
+  --shadow-md: 0 10px 26px rgba(15, 28, 38, 0.08), 0 2px 6px rgba(15, 28, 38, 0.04);
+  --shadow-console: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 14px 34px rgba(9, 17, 24, 0.24);
+
+  /* Ölçüler & Tipografi */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --container-max: 1340px;
+
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Source Serif 4', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+img,
+svg,
+canvas {
+  max-width: 100%;
+  display: block;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Üst Navigasyon & Marka Çubuğu
+   ========================================================================== */
+
+.clinical-topbar {
+  background-color: hsl(210, 34%, 12%);
+  color: hsl(204, 20%, 88%);
+  font-size: 0.8125rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.clinical-topbar__inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0.45rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.clinical-topbar__meta {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  color: hsl(206, 15%, 74%);
+}
+
+.clinical-topbar__ig {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--radius-xs);
+  background: rgba(255, 255, 255, 0.09);
+  transition: background-color 0.18s ease;
+}
+
+.clinical-topbar__ig:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.site-header__inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: var(--text-primary);
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: left;
+}
+
+.brand-logo__mark {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-primary);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-xs);
+}
+
+.brand-logo__title {
+  display: block;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.brand-logo__subtitle {
+  display: block;
+  font-size: 0.73rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  flex-wrap: wrap;
+}
+
+.nav-tab {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  padding: 0.44rem 0.64rem;
+  border-radius: var(--radius-sm);
+  transition: color 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+}
+
+.nav-tab:hover {
+  color: var(--text-primary);
+  background: var(--bg-subtle);
+}
+
+.nav-tab.is-active {
+  color: var(--accent-primary);
+  background: var(--accent-primary-soft);
+  border-color: hsl(194, 42%, 82%);
+}
+
+.mobile-menu-btn {
+  display: none;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  border-radius: var(--radius-sm);
+  padding: 0.45rem 0.65rem;
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+/* ==========================================================================
+   Sayfa Konteynerleri & Görünüm Geçişleri
+   ========================================================================== */
+
+.app-main {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+.app-view {
+  display: none;
+  animation: viewFadeIn 0.22s ease-out;
+}
+
+.app-view.is-active {
+  display: block;
+}
+
+@keyframes viewFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   Tipografi & Bölüm Başlıkları
+   ========================================================================== */
+
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 1.75rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+}
+
+.section-kicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-primary);
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.65rem, 2.6vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.022em;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+.section-lead {
+  margin: 0.45rem 0 0;
+  color: var(--text-secondary);
+  font-size: 0.98rem;
+  max-width: 70ch;
+}
+
+/* ==========================================================================
+   Ana Sayfa (Klinik Karşılama & Modül Vitrini)
+   ========================================================================== */
+
+.hero-layout {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: 2.25rem;
+  align-items: center;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 2.25rem;
+}
+
+.hero-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--accent-primary);
+  margin: 0 0 0.75rem;
+}
+
+.hero-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.2vw, 2.85rem);
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  margin: 0 0 1rem;
+  color: var(--text-primary);
+}
+
+.hero-description {
+  font-size: 1.04rem;
+  color: var(--text-secondary);
+  margin: 0 0 1.65rem;
+  max-width: 58ch;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.75rem;
+}
+
+.hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.hero-metric__val {
+  display: block;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--text-primary);
+}
+
+.hero-metric__lbl {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 0.1rem;
+}
+
+.hero-figure {
+  margin: 0;
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-subtle);
+  box-shadow: var(--shadow-md);
+}
+
+.hero-figure img {
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  object-fit: cover;
+}
+
+.hero-figure__caption {
+  padding: 0.75rem 1rem;
+  background: hsl(210, 28%, 13%);
+  color: hsl(204, 22%, 90%);
+  font-size: 0.79rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Modül Erişim Izgarası */
+.module-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 2.5rem;
+}
+
+.module-entry-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.1rem;
+  box-shadow: var(--shadow-xs);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.module-entry-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
+}
+
+.module-entry-card__code {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--accent-primary);
+  font-weight: 600;
+}
+
+.module-entry-card__title {
+  margin: 0.35rem 0 0.5rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+
+.module-entry-card__desc {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.module-entry-card__specs {
+  list-style: none;
+  padding: 0;
+  margin: 0.85rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.spec-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.18rem 0.5rem;
+  border-radius: var(--radius-xs);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+/* Instagram Topluluk & Hızlı Klinik Notlar Şeridi */
+.ig-community-band {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.85rem 2rem;
+  box-shadow: var(--shadow-xs);
+}
+
+.ig-community-band__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.35rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.ig-handle-editor {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.ig-notes-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.ig-note-card {
+  padding: 1.1rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.ig-note-card__cat {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-primary);
+}
+
+.ig-note-card__title {
+  margin: 0.25rem 0 0.35rem;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.ig-note-card__body {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   Ortak Butonlar, Girişler, Kartlar ve Rozetler
+   ========================================================================== */
+
+.btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-weight: 600;
+  font-size: 0.88rem;
+  padding: 0.62rem 1.1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  text-decoration: none;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.1s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--accent-primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: var(--accent-primary-hover);
+}
+
+.btn-secondary {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.btn-secondary:hover {
+  background: var(--bg-subtle);
+}
+
+.btn-subtle {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  border-color: var(--border-subtle);
+}
+
+.btn-subtle:hover {
+  background: var(--bg-muted);
+}
+
+.btn-ear-right {
+  background: var(--ear-right);
+  color: #ffffff;
+}
+
+.btn-ear-left {
+  background: var(--ear-left);
+  color: #ffffff;
+}
+
+.btn-sm {
+  font-size: 0.8rem;
+  padding: 0.42rem 0.78rem;
+}
+
+.clinical-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.35rem;
+  box-shadow: var(--shadow-xs);
+}
+
+.clinical-panel__title {
+  margin: 0 0 0.85rem;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+/* Donanım / Enstrüman Konsolu Ortak Bileşenleri */
+.instrument-chassis {
+  background: var(--bg-console);
+  color: var(--console-text);
+  border: 1px solid var(--console-border);
+  border-radius: var(--radius-lg);
+  padding: 1.35rem;
+  box-shadow: var(--shadow-console);
+}
+
+.instrument-subpanel {
+  background: var(--bg-console-panel);
+  border: 1px solid var(--console-border);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+}
+
+.instrument-screen {
+  background: var(--bg-console-screen);
+  border: 1px solid hsl(206, 24%, 22%);
+  border-radius: var(--radius-sm);
+  position: relative;
+  overflow: hidden;
+}
+
+.instrument-btn {
+  appearance: none;
+  background: var(--bg-console-raised);
+  color: var(--console-text);
+  border: 1px solid hsl(210, 16%, 31%);
+  border-radius: var(--radius-xs);
+  padding: 0.45rem 0.7rem;
+  font-size: 0.79rem;
+  font-weight: 600;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.instrument-btn:hover {
+  background: hsl(210, 18%, 27%);
+}
+
+.instrument-btn.is-active {
+  background: hsl(192, 75%, 30%);
+  border-color: hsl(186, 72%, 52%);
+  color: #ffffff;
+}
+
+.instrument-btn.is-right.is-active {
+  background: var(--ear-right);
+  border-color: hsl(354, 85%, 68%);
+  color: #ffffff;
+}
+
+.instrument-btn.is-left.is-active {
+  background: var(--ear-left);
+  border-color: hsl(214, 88%, 70%);
+  color: #ffffff;
+}
+
+.mono-readout {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-xs);
+}
+
+.status-badge--ok {
+  background: var(--status-ok-soft);
+  color: var(--status-ok);
+}
+
+.status-badge--warn {
+  background: var(--status-warn-soft);
+  color: var(--status-warn);
+}
+
+.status-badge--danger {
+  background: var(--status-danger-soft);
+  color: var(--status-danger);
+}
+
+.clinical-alert {
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+}
+
+.clinical-alert--info {
+  background: var(--accent-primary-soft);
+  border-color: hsl(194, 42%, 80%);
+  color: hsl(194, 82%, 19%);
+}
+
+.clinical-alert--warn {
+  background: var(--status-warn-soft);
+  border-color: hsl(38, 65%, 78%);
+  color: hsl(34, 82%, 25%);
+}
+
+/* Klinik Veri Tabloları */
+.clinical-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.clinical-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+  background: var(--bg-surface);
+}
+
+.clinical-table th,
+.clinical-table td {
+  padding: 0.62rem 0.85rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.clinical-table th {
+  background: var(--bg-subtle);
+  font-weight: 700;
+  color: var(--text-primary);
+  font-size: 0.79rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.clinical-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Form Elemanları */
+.form-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 0.3rem;
+}
+
+.form-input,
+.form-select {
+  width: 100%;
+  padding: 0.5rem 0.7rem;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 0.88rem;
+}
+
+/* Alt Bilgi (Footer) */
+.site-footer {
+  background: hsl(210, 32%, 12%);
+  color: hsl(204, 18%, 82%);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 2.75rem 1.5rem 2rem;
+}
+
+.site-footer__inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 2rem;
+}
+
+.site-footer h3,
+.site-footer h4 {
+  color: #ffffff;
+  margin-top: 0;
+  margin-bottom: 0.65rem;
+  font-size: 0.95rem;
+}
+
+.site-footer p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: hsl(206, 14%, 68%);
+  line-height: 1.6;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.footer-links button,
+.footer-links a {
+  background: none;
+  border: none;
+  padding: 0;
+  color: hsl(206, 16%, 75%);
+  text-decoration: none;
+  font-size: 0.85rem;
+  text-align: left;
+}
+
+.footer-links button:hover,
+.footer-links a:hover {
+  color: #ffffff;
+}
+
+.site-footer__bottom {
+  max-width: var(--container-max);
+  margin: 2rem auto 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+  color: hsl(206, 12%, 60%);
+}
+
+/* ==========================================================================
+   Duyarlı (Responsive) Kırılım Noktaları
+   ========================================================================== */
+
+@media (max-width: 1080px) {
+  .hero-layout {
+    grid-template-columns: 1fr;
+    padding: 1.75rem;
+  }
+
+  .module-showcase-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ig-notes-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 820px) {
+  .mobile-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .main-nav {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border-subtle);
+    margin-top: 0.5rem;
+  }
+
+  .main-nav.is-open {
+    display: flex;
+  }
+
+  .site-header__inner {
+    flex-wrap: wrap;
+  }
+
+  .hero-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .module-showcase-grid,
+  .ig-notes-grid,
+  .site-footer__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .app-main {
+    padding: 1.25rem 1rem 3rem;
+  }
+}

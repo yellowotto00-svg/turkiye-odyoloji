@@ -1,0 +1,9 @@
+{
+  "name": "turkiye-odyoloji",
+  "version": "1.0.0",
+  "description": "Türkiye Odyoloji — Klinik Odyoloji, KBB Akademisi ve İnteraktif Simülasyon Platformu",
+  "private": true,
+  "scripts": {
+    "dev": "python3 -m http.server 4173"
+  }
+}

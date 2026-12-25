@@ -1,0 +1,263 @@
+/* ==========================================================================
+   ONLINE İŞİTME TARAMA TESTİ (SAF SES & KONUŞMA FREKANSLARI TARAMASI)
+   ========================================================================== */
+
+.ht-layout {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.ht-stepper {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.35rem;
+}
+
+.ht-step-pill {
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.ht-step-pill__num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.ht-step-pill.is-active {
+  border-color: var(--accent-primary);
+  background: var(--accent-primary-soft);
+  color: var(--accent-primary);
+}
+
+.ht-step-pill.is-active .ht-step-pill__num {
+  background: var(--accent-primary);
+  color: #ffffff;
+}
+
+.ht-step-pill.is-done {
+  border-color: hsl(156, 45%, 76%);
+  background: var(--status-ok-soft);
+  color: var(--status-ok);
+}
+
+.ht-step-pill.is-done .ht-step-pill__num {
+  background: var(--status-ok);
+  color: #ffffff;
+}
+
+.ht-ear-check-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin: 1rem 0 1.25rem;
+}
+
+.ht-ear-card {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 1rem;
+  background: var(--bg-page);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.ht-ear-card--right {
+  border-top: 3px solid var(--ear-right);
+}
+
+.ht-ear-card--left {
+  border-top: 3px solid var(--ear-left);
+}
+
+.ht-active-console {
+  background: var(--bg-console);
+  color: var(--console-text);
+  border-radius: var(--radius-md);
+  padding: 1.4rem;
+  border: 1px solid var(--console-border);
+}
+
+.ht-console-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+  flex-wrap: wrap;
+}
+
+.ht-ear-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.32rem 0.75rem;
+  border-radius: var(--radius-xs);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.ht-ear-badge--right {
+  background: rgba(214, 40, 57, 0.22);
+  color: hsl(354, 92%, 78%);
+  border: 1px solid rgba(214, 40, 57, 0.55);
+}
+
+.ht-ear-badge--left {
+  background: rgba(33, 118, 232, 0.22);
+  color: hsl(214, 95%, 80%);
+  border: 1px solid rgba(33, 118, 232, 0.55);
+}
+
+.ht-freq-track {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.4rem;
+  margin-bottom: 1.25rem;
+}
+
+.ht-freq-chip {
+  text-align: center;
+  padding: 0.42rem 0.25rem;
+  border-radius: var(--radius-xs);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  background: var(--bg-console-panel);
+  border: 1px solid var(--console-border);
+  color: var(--console-muted);
+}
+
+.ht-freq-chip.is-current {
+  background: hsl(192, 75%, 28%);
+  border-color: hsl(186, 75%, 52%);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.ht-freq-chip.is-done {
+  border-color: hsl(156, 62%, 40%);
+  color: hsl(156, 70%, 72%);
+}
+
+.ht-readout-box {
+  background: var(--bg-console-screen);
+  border: 1px solid hsl(206, 25%, 22%);
+  border-radius: var(--radius-sm);
+  padding: 1.25rem;
+  text-align: center;
+  margin-bottom: 1.15rem;
+}
+
+.ht-readout-hz {
+  font-family: var(--font-mono);
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  line-height: 1.1;
+}
+
+.ht-readout-db {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  color: hsl(186, 72%, 66%);
+  margin-top: 0.35rem;
+}
+
+.ht-pulse-indicator {
+  margin: 0.85rem auto 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--radius-xs);
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 0.8rem;
+  color: var(--console-muted);
+}
+
+.ht-pulse-indicator.is-playing {
+  background: rgba(26, 188, 156, 0.2);
+  color: hsl(166, 78%, 74%);
+}
+
+.ht-response-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.ht-audiogram-canvas-wrap {
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem;
+}
+
+.ht-pta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-top: 1rem;
+}
+
+.ht-pta-box {
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-page);
+}
+
+.ht-pta-box--right {
+  border-left: 4px solid var(--ear-right);
+}
+
+.ht-pta-box--left {
+  border-left: 4px solid var(--ear-left);
+}
+
+.ht-pta-val {
+  font-family: var(--font-mono);
+  font-size: 1.35rem;
+  font-weight: 700;
+  display: block;
+}
+
+@media (max-width: 960px) {
+  .ht-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .ht-stepper,
+  .ht-ear-check-grid,
+  .ht-response-actions,
+  .ht-pta-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ht-freq-track {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
