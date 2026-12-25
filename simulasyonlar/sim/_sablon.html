@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ŞABLON BAŞLIK — Odyoloji Simülasyon Lab | Türkiye Odyoloji</title>
+  <meta name="description" content="ŞABLON açıklama (150-160 karakter).">
+  <link rel="stylesheet" href="../assets/css/sim.css">
+  <!-- Sayfaya özel küçük stiller gerekiyorsa buraya <style> ekleyin -->
+</head>
+<body>
+  <main>
+    <div class="wrap">
+      <section class="page-hero">
+        <div class="breadcrumb"><a href="../index.html">Simülasyonlar</a> / ŞABLON</div>
+        <span class="eyebrow">Kategori · Etkileşimli simülasyon</span>
+        <h1>Sayfa başlığı</h1>
+        <p class="lead">Bu simülasyonda ne öğrenileceğini 1-2 cümleyle anlatın.</p>
+      </section>
+
+      <!-- 1) SİMÜLASYON -->
+      <section class="sim-layout" aria-label="Simülasyon">
+        <div class="panel">
+          <div class="panel__head"><h2>Grafik</h2></div>
+          <div class="chart-frame" id="chart"></div>
+        </div>
+        <aside>
+          <div class="panel">
+            <h3>Kontroller</h3>
+            <div class="field">
+              <label for="ctl-x">Parametre</label>
+              <div class="range-row"><input type="range" id="ctl-x" min="0" max="100" value="50"><span class="range-val" id="ctl-x-val"></span></div>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Yorum</h3>
+            <div class="note note--info" id="interp"></div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- 2) TEORİ / ANLATIM (en ince ayrıntısına kadar) -->
+      <section class="mt-4 grid grid-2" aria-label="Kuram">
+        <article class="prose">
+          <h2>Test nedir, nasıl yapılır?</h2>
+          <p>…</p>
+        </article>
+        <aside>
+          <details class="acc" open><summary>Normatif değerler</summary><div class="acc__body">…</div></details>
+          <details class="acc"><summary>Sık yapılan hatalar</summary><div class="acc__body">…</div></details>
+        </aside>
+      </section>
+
+      <!-- 3) KAYNAKÇA -->
+      <section class="mt-4 panel panel--flat">
+        <h2>Kaynaklar</h2>
+        <ol class="refs"><li>…</li></ol>
+      </section>
+    </div>
+  </main>
+
+  <script src="../assets/js/common.js"></script>
+  <script>
+    Odyo.mountChrome('SAYFA-ID');
+    // Sayfaya özel kod…
+  </script>
+</body>
+</html>
